@@ -1,15 +1,13 @@
-
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-
 const Footer = () => {
   const scrollToPlans = () => {
     const plansSection = document.getElementById('virtual-office-plans');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
+    plansSection?.scrollIntoView({
+      behavior: 'smooth'
+    });
   };
-
-  return (
-    <footer id="contact" className="bg-gray-900 text-white">
+  return <footer id="contact" className="bg-gray-900 text-white">
       {/* FAQ Section */}
       <div className="bg-gray-800 py-12">
         <div className="container mx-auto px-4">
@@ -44,20 +42,13 @@ const Footer = () => {
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="flex items-center mb-4">
-                <img 
-                  src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" 
-                  alt="KommonSpace Logo" 
-                  className="h-12 mr-4 bg-white p-2 rounded"
-                />
+                <img src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" alt="KommonSpace Logo" className="h-12 mr-4 bg-white p-2 rounded" />
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed">
                 Empowering businesses with professional virtual office solutions and flexible coworking spaces. 
                 Your success is our mission.
               </p>
-              <Button 
-                onClick={scrollToPlans}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
-              >
+              <Button onClick={scrollToPlans} className="bg-blue-600 hover:bg-blue-700 text-white">
                 Start Your Journey
               </Button>
             </div>
@@ -68,7 +59,7 @@ const Footer = () => {
               <div className="space-y-3">
                 <div className="flex items-center">
                   <MapPin className="w-5 h-5 text-blue-400 mr-3 flex-shrink-0" />
-                  <span className="text-gray-300">123 Business District, Kochi, Kerala 682001</span>
+                  <span className="text-gray-300">10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kusumagiri P.O, Kochi, 682030</span>
                 </div>
                 <div className="flex items-center">
                   <Phone className="w-5 h-5 text-blue-400 mr-3 flex-shrink-0" />
@@ -89,28 +80,23 @@ const Footer = () => {
             <div>
               <h4 className="text-lg font-semibold mb-4 text-blue-400">Quick Links</h4>
               <div className="space-y-2">
-                <button 
-                  onClick={scrollToPlans}
-                  className="block text-gray-300 hover:text-blue-400 transition-colors text-left"
-                >
+                <button onClick={scrollToPlans} className="block text-gray-300 hover:text-blue-400 transition-colors text-left">
                   Virtual Office Plans
                 </button>
-                <button 
-                  onClick={() => {
-                    const section = document.getElementById('coworking-teaser');
-                    section?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="block text-gray-300 hover:text-blue-400 transition-colors text-left"
-                >
+                <button onClick={() => {
+                const section = document.getElementById('coworking-teaser');
+                section?.scrollIntoView({
+                  behavior: 'smooth'
+                });
+              }} className="block text-gray-300 hover:text-blue-400 transition-colors text-left">
                   Coworking Space
                 </button>
-                <button 
-                  onClick={() => {
-                    const section = document.getElementById('testimonials');
-                    section?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="block text-gray-300 hover:text-blue-400 transition-colors text-left"
-                >
+                <button onClick={() => {
+                const section = document.getElementById('testimonials');
+                section?.scrollIntoView({
+                  behavior: 'smooth'
+                });
+              }} className="block text-gray-300 hover:text-blue-400 transition-colors text-left">
                   Testimonials
                 </button>
                 <a href="#" className="block text-gray-300 hover:text-blue-400 transition-colors">
@@ -133,8 +119,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
