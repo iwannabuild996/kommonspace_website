@@ -12,24 +12,42 @@ const Hero = () => {
     <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-16 pb-16">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-              A Business Address That{" "}
-              <span className="text-blue-600 relative">
-                Opens Doors
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Get your company professionally represented—without the need for a physical office.
-            </p>
-            <Button 
-              onClick={scrollToPlans}
-              size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            >
-              Explore Virtual Office Plans
-            </Button>
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            <div className="text-left">
+              <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+                <span className="text-blue-600 relative">
+                  The Smarter Office
+                  <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
+                </span>
+                {" "}for Modern Businesses.
+              </h1>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl leading-relaxed">
+                Get your company professionally represented—without the need for a physical office.
+              </p>
+              <Button 
+                onClick={scrollToPlans}
+                size="lg" 
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
+                Explore Virtual Office Plans
+              </Button>
+            </div>
+            
+            <div className="relative">
+              <div className="rounded-2xl overflow-hidden shadow-2xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                  alt="Modern office building representing professional business address"
+                  className="w-full h-[400px] object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                <div className="flex items-center space-x-2">
+                  <Building2 className="w-6 h-6 text-blue-600" />
+                  <span className="text-sm font-semibold text-foreground">Professional Address</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mt-16">
