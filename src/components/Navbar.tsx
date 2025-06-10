@@ -1,0 +1,180 @@
+
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { Building2, Users, FileText, Phone, Menu } from "lucide-react";
+import { useState } from "react";
+
+const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    section?.scrollIntoView({ behavior: 'smooth' });
+    setIsMobileMenuOpen(false);
+  };
+
+  return (
+    <nav className="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div className="flex items-center">
+            <img 
+              src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" 
+              alt="KommonSpace Logo" 
+              className="h-10 w-auto"
+            />
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent">
+                    <Building2 className="w-4 h-4 mr-2" />
+                    Virtual Office
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <div className="grid gap-3 p-6 w-[400px]">
+                      <div className="grid gap-1">
+                        <h4 className="font-medium leading-none">Virtual Office Plans</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Professional business address solutions
+                        </p>
+                      </div>
+                      <div className="grid gap-2">
+                        <NavigationMenuLink 
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer"
+                          onClick={() => scrollToSection('virtual-office-plans')}
+                        >
+                          <div className="text-sm font-medium leading-none">Starter Plan - ₹499/mo</div>
+                          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                            Business address and mail handling
+                          </p>
+                        </NavigationMenuLink>
+                        <NavigationMenuLink 
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer"
+                          onClick={() => scrollToSection('virtual-office-plans')}
+                        >
+                          <div className="text-sm font-medium leading-none">Deluxe Plan - ₹799/mo</div>
+                          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                            Full business support with registrations
+                          </p>
+                        </NavigationMenuLink>
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink 
+                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    onClick={() => scrollToSection('coworking-teaser')}
+                  >
+                    <Users className="w-4 h-4 mr-2" />
+                    Coworking
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink 
+                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    onClick={() => scrollToSection('testimonials')}
+                  >
+                    <FileText className="w-4 h-4 mr-2" />
+                    Testimonials
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink 
+                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    onClick={() => scrollToSection('contact')}
+                  >
+                    <Phone className="w-4 h-4 mr-2" />
+                    Contact
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            <Button 
+              onClick={() => scrollToSection('virtual-office-plans')}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Get Started
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <Menu className="h-6 w-6" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden py-4 border-t border-gray-200">
+            <div className="space-y-2">
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => scrollToSection('virtual-office-plans')}
+              >
+                <Building2 className="w-4 h-4 mr-2" />
+                Virtual Office
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => scrollToSection('coworking-teaser')}
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Coworking
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => scrollToSection('testimonials')}
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                Testimonials
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => scrollToSection('contact')}
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Contact
+              </Button>
+              <Button 
+                onClick={() => scrollToSection('virtual-office-plans')}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4"
+              >
+                Get Started
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;

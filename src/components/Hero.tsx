@@ -9,18 +9,9 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-8 pb-16">
+    <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-16 pb-16">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          {/* Logo */}
-          <div className="text-center mb-12">
-            <img 
-              src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" 
-              alt="KommonSpace Logo" 
-              className="h-16 mx-auto mb-8"
-            />
-          </div>
-
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               A Business Address That{" "}
