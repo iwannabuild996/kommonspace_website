@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   const scrollToPlans = () => {
     const plansSection = document.getElementById('virtual-office-plans');
@@ -83,6 +85,9 @@ const Footer = () => {
                 <button onClick={scrollToPlans} className="block text-gray-300 hover:text-blue-400 transition-colors text-left">
                   Virtual Office Plans
                 </button>
+                <Link to="/virtual-office-kochi" className="block text-gray-300 hover:text-blue-400 transition-colors">
+                  Virtual Office Kochi
+                </Link>
                 <button onClick={() => {
                 const section = document.getElementById('coworking-teaser');
                 section?.scrollIntoView({
