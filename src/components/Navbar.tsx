@@ -28,7 +28,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center">
             <img 
-              src="/lovable-uploads/56e66bc6-8107-4270-8ad5-fd45fa72b004.png" 
+              src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" 
               alt="KommonSpace Logo" 
               className="h-10 w-auto"
             />
@@ -109,7 +109,7 @@ const Navbar = () => {
 
             <Button 
               onClick={() => scrollToSection('virtual-office-plans')}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               Get Started
             </Button>
@@ -165,7 +165,7 @@ const Navbar = () => {
               </Button>
               <Button 
                 onClick={() => scrollToSection('virtual-office-plans')}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-4"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4"
               >
                 Get Started
               </Button>

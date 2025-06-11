@@ -4,19 +4,19 @@ import { Users, Coffee, Wifi } from "lucide-react";
 
 const CoworkingTeaser = () => {
   return (
-    <section className="py-20 bg-gradient-to-r from-blue-50 to-indigo-50">
+    <section id="coworking-teaser" className="py-20 bg-gradient-to-r from-primary/5 to-primary/10">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <div className="bg-white rounded-3xl p-12 shadow-xl">
             <div className="flex justify-center space-x-8 mb-8">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
-                <Users className="w-8 h-8 text-blue-600" />
+              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center">
+                <Users className="w-8 h-8 text-primary" />
               </div>
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
-                <Coffee className="w-8 h-8 text-blue-600" />
+              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center">
+                <Coffee className="w-8 h-8 text-primary" />
               </div>
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
-                <Wifi className="w-8 h-8 text-blue-600" />
+              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center">
+                <Wifi className="w-8 h-8 text-primary" />
               </div>
             </div>
             
@@ -32,7 +32,7 @@ const CoworkingTeaser = () => {
             <Button 
               size="lg" 
               variant="outline"
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105"
+              className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105"
             >
               Explore Our Space
             </Button>

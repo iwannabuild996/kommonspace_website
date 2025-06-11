@@ -24,7 +24,7 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 bg-background">
+    <section id="testimonials" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
@@ -37,7 +37,7 @@ const Testimonials = () => {
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-white border-2 border-border hover:border-blue-300 transition-all duration-300 hover:shadow-xl transform hover:-translate-y-2">
+            <Card key={index} className="bg-white border-2 border-border hover:border-primary/30 transition-all duration-300 hover:shadow-xl transform hover:-translate-y-2">
               <CardContent className="p-8">
                 <div className="flex mb-4">
                   {[...Array(5)].map((_, i) => (
@@ -52,7 +52,7 @@ const Testimonials = () => {
                 </blockquote>
                 <div className="border-t pt-4">
                   <p className="font-semibold text-foreground">{testimonial.name}</p>
-                  <p className="text-sm text-blue-600">{testimonial.business}</p>
+                  <p className="text-sm text-primary">{testimonial.business}</p>
                 </div>
               </CardContent>
             </Card>
