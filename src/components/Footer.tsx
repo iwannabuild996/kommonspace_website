@@ -44,7 +44,7 @@ const Footer = () => {
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="flex items-center mb-4">
-                <img src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" alt="KommonSpace Logo" className="h-12 mr-4 bg-white p-2 rounded" />
+                <img src="/lovable-uploads/56e66bc6-8107-4270-8ad5-fd45fa72b004.png" alt="KommonSpace Logo" className="h-12 mr-4" />
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed">
                 Empowering businesses with professional virtual office solutions and flexible coworking spaces. 

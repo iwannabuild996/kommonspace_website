@@ -28,7 +28,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center">
             <img 
-              src="/lovable-uploads/ca92b9d6-d584-4cfd-9eef-3dc2b654a880.png" 
+              src="/lovable-uploads/56e66bc6-8107-4270-8ad5-fd45fa72b004.png" 
               alt="KommonSpace Logo" 
               className="h-10 w-auto"
             />
