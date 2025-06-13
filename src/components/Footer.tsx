@@ -96,6 +96,12 @@ const Footer = () => {
                 <Link to="/virtual-office-startups" className="block text-gray-300 hover:text-primary transition-colors">
                   For Startups
                 </Link>
+                <Link to="/company-registration-virtual-office-kochi" className="block text-gray-300 hover:text-primary transition-colors">
+                  Company Registration
+                </Link>
+                <Link to="/gst-registration-virtual-office-kochi" className="block text-gray-300 hover:text-primary transition-colors">
+                  GST Registration
+                </Link>
                 <button onClick={() => {
                 const section = document.getElementById('coworking-teaser');
                 section?.scrollIntoView({

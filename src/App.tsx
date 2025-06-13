@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import VirtualOfficeKochi from "./pages/VirtualOfficeKochi";
 import VirtualOfficeKakkanad from "./pages/VirtualOfficeKakkanad";
 import VirtualOfficeStartups from "./pages/VirtualOfficeStartups";
+import CompanyRegistrationVirtualOffice from "./pages/CompanyRegistrationVirtualOffice";
+import GSTRegistrationVirtualOffice from "./pages/GSTRegistrationVirtualOffice";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/virtual-office-kochi" element={<VirtualOfficeKochi />} />
           <Route path="/virtual-office-kakkanad" element={<VirtualOfficeKakkanad />} />
           <Route path="/virtual-office-startups" element={<VirtualOfficeStartups />} />
+          <Route path="/company-registration-virtual-office-kochi" element={<CompanyRegistrationVirtualOffice />} />
+          <Route path="/gst-registration-virtual-office-kochi" element={<GSTRegistrationVirtualOffice />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -100,6 +101,47 @@ const Navbar = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent">
+                    <FileText className="w-4 h-4 mr-2" />
+                    Services
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <div className="grid gap-3 p-6 w-[400px]">
+                      <div className="grid gap-1">
+                        <h4 className="font-medium leading-none">Business Services</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Complete business setup and compliance solutions
+                        </p>
+                      </div>
+                      <div className="grid gap-2">
+                        <NavigationMenuLink asChild>
+                          <Link 
+                            to="/company-registration-virtual-office-kochi"
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">Company Registration</div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              Register your company with virtual office
+                            </p>
+                          </Link>
+                        </NavigationMenuLink>
+                        <NavigationMenuLink asChild>
+                          <Link 
+                            to="/gst-registration-virtual-office-kochi"
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">GST Registration</div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              Get GSTIN with virtual office address
+                            </p>
+                          </Link>
+                        </NavigationMenuLink>
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
                   <NavigationMenuLink 
                     className={navigationMenuTriggerStyle() + " cursor-pointer"}
                     onClick={() => scrollToSection('coworking-teaser')}
@@ -181,6 +223,26 @@ const Navbar = () => {
                 <Link to="/virtual-office-startups">
                   <Building2 className="w-4 h-4 mr-2" />
                   For Startups
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                asChild
+              >
+                <Link to="/company-registration-virtual-office-kochi">
+                  <FileText className="w-4 h-4 mr-2" />
+                  Company Registration
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                asChild
+              >
+                <Link to="/gst-registration-virtual-office-kochi">
+                  <FileText className="w-4 h-4 mr-2" />
+                  GST Registration
                 </Link>
               </Button>
               <Button
