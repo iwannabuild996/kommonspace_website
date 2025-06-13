@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Building2, Users, FileText, Phone, Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,11 +28,13 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <img 
-              src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" 
-              alt="KommonSpace Logo" 
-              className="h-10 w-auto"
-            />
+            <Link to="/">
+              <img 
+                src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" 
+                alt="KommonSpace Logo" 
+                className="h-10 w-auto"
+              />
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
@@ -46,7 +49,7 @@ const Navbar = () => {
                   <NavigationMenuContent>
                     <div className="grid gap-3 p-6 w-[400px]">
                       <div className="grid gap-1">
-                        <h4 className="font-medium leading-none">Virtual Office Plans</h4>
+                        <h4 className="font-medium leading-none">Virtual Office Solutions</h4>
                         <p className="text-sm text-muted-foreground">
                           Professional business address solutions
                         </p>
@@ -69,6 +72,17 @@ const Navbar = () => {
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                             Full business support with registrations
                           </p>
+                        </NavigationMenuLink>
+                        <NavigationMenuLink asChild>
+                          <Link 
+                            to="/virtual-office-kakkanad"
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">Virtual Office Kakkanad</div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              Premium IT hub location
+                            </p>
+                          </Link>
                         </NavigationMenuLink>
                       </div>
                     </div>
@@ -138,6 +152,16 @@ const Navbar = () => {
               >
                 <Building2 className="w-4 h-4 mr-2" />
                 Virtual Office
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                asChild
+              >
+                <Link to="/virtual-office-kakkanad">
+                  <Building2 className="w-4 h-4 mr-2" />
+                  Virtual Office Kakkanad
+                </Link>
               </Button>
               <Button
                 variant="ghost"

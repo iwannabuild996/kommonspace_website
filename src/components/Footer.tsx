@@ -45,7 +45,9 @@ const Footer = () => {
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="flex items-center mb-4">
-                <img src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" alt="KommonSpace Logo" className="h-12 mr-4" />
+                <Link to="/">
+                  <img src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" alt="KommonSpace Logo" className="h-12 mr-4" />
+                </Link>
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed">
                 Empowering businesses with professional virtual office solutions and flexible coworking spaces. 
@@ -88,6 +90,9 @@ const Footer = () => {
                 </button>
                 <Link to="/virtual-office-kochi" className="block text-gray-300 hover:text-primary transition-colors">
                   Virtual Office Kochi
+                </Link>
+                <Link to="/virtual-office-kakkanad" className="block text-gray-300 hover:text-primary transition-colors">
+                  Virtual Office Kakkanad
                 </Link>
                 <button onClick={() => {
                 const section = document.getElementById('coworking-teaser');
