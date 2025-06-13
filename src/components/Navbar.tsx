@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -84,6 +83,17 @@ const Navbar = () => {
                             </p>
                           </Link>
                         </NavigationMenuLink>
+                        <NavigationMenuLink asChild>
+                          <Link 
+                            to="/virtual-office-startups"
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">For Startups</div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              Perfect for entrepreneurs
+                            </p>
+                          </Link>
+                        </NavigationMenuLink>
                       </div>
                     </div>
                   </NavigationMenuContent>
@@ -161,6 +171,16 @@ const Navbar = () => {
                 <Link to="/virtual-office-kakkanad">
                   <Building2 className="w-4 h-4 mr-2" />
                   Virtual Office Kakkanad
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                asChild
+              >
+                <Link to="/virtual-office-startups">
+                  <Building2 className="w-4 h-4 mr-2" />
+                  For Startups
                 </Link>
               </Button>
               <Button

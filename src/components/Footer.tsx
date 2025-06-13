@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -93,6 +92,9 @@ const Footer = () => {
                 </Link>
                 <Link to="/virtual-office-kakkanad" className="block text-gray-300 hover:text-primary transition-colors">
                   Virtual Office Kakkanad
+                </Link>
+                <Link to="/virtual-office-startups" className="block text-gray-300 hover:text-primary transition-colors">
+                  For Startups
                 </Link>
                 <button onClick={() => {
                 const section = document.getElementById('coworking-teaser');
