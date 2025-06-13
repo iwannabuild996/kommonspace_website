@@ -105,12 +105,12 @@ const Footer = () => {
               }} className="block text-gray-300 hover:text-primary transition-colors text-left">
                   Testimonials
                 </button>
-                <a href="#" className="block text-gray-300 hover:text-primary transition-colors">
+                <Link to="/privacy-policy" className="block text-gray-300 hover:text-primary transition-colors">
                   Privacy Policy
-                </a>
-                <a href="#" className="block text-gray-300 hover:text-primary transition-colors">
+                </Link>
+                <Link to="/terms-of-service" className="block text-gray-300 hover:text-primary transition-colors">
                   Terms of Service
-                </a>
+                </Link>
               </div>
             </div>
           </div>
