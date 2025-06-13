@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, MapPin, Mail, Building, FileText, CreditCard, Phone, Clock, Shield, Users } from "lucide-react";
@@ -16,11 +15,11 @@ const VirtualOfficeKochi = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-24 pb-16">
+      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-24 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              Virtual Office in <span className="text-blue-600">Kochi, Kerala</span>
+              Virtual Office in <span className="text-primary">Kochi, Kerala</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
               Establish your business presence in Kochi with our premium virtual office services. 
@@ -29,7 +28,7 @@ const VirtualOfficeKochi = () => {
             <Button 
               onClick={scrollToPlans}
               size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg font-semibold rounded-full"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
             >
               View Plans & Pricing
             </Button>
@@ -48,21 +47,21 @@ const VirtualOfficeKochi = () => {
                 </h2>
                 <div className="space-y-4 mb-8">
                   <div className="flex items-start space-x-3">
-                    <MapPin className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
+                    <MapPin className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <h3 className="font-semibold text-foreground">Strategic Business Address</h3>
                       <p className="text-muted-foreground">10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</p>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Building className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
+                    <Building className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <h3 className="font-semibold text-foreground">IT Hub Location</h3>
                       <p className="text-muted-foreground">Located in Kakkanad, the heart of Kochi's IT corridor with excellent connectivity</p>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Shield className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
+                    <Shield className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <h3 className="font-semibold text-foreground">Government Approved</h3>
                       <p className="text-muted-foreground">Fully compliant address for company registration, GST, and banking requirements</p>
@@ -110,13 +109,13 @@ const VirtualOfficeKochi = () => {
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Starter Plan */}
-            <Card className="relative border-2 border-border hover:border-blue-300 transition-all duration-300 hover:shadow-xl bg-white">
+            <Card className="relative border-2 border-border hover:border-primary/30 transition-all duration-300 hover:shadow-xl bg-white">
               <CardHeader className="text-center pb-4">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Building className="w-8 h-8 text-blue-600" />
+                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Building className="w-8 h-8 text-primary" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-foreground">Starter Plan</CardTitle>
-                <div className="text-4xl font-bold text-blue-600 mt-2">
+                <div className="text-4xl font-bold text-primary mt-2">
                   ₹499<span className="text-lg text-muted-foreground">/mo</span>
                 </div>
               </CardHeader>
@@ -135,30 +134,30 @@ const VirtualOfficeKochi = () => {
                     <p className="text-sm text-muted-foreground">Professional mail collection and notification service</p>
                   </div>
                 </div>
-                <Button className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg font-semibold rounded-full">
+                <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full">
                   Get Started - ₹499/mo
                 </Button>
               </CardContent>
             </Card>
 
             {/* Deluxe Plan */}
-            <Card className="relative border-2 border-blue-500 hover:border-blue-600 transition-all duration-300 hover:shadow-2xl bg-gradient-to-br from-blue-50 to-white">
+            <Card className="relative border-2 border-primary hover:border-primary/80 transition-all duration-300 hover:shadow-2xl bg-gradient-to-br from-primary/5 to-white">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-semibold">
+                <span className="bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-semibold">
                   Most Popular
                 </span>
               </div>
               <CardHeader className="text-center pb-4 pt-8">
-                <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-primary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Building className="w-8 h-8 text-white" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-foreground">Deluxe Plan</CardTitle>
-                <div className="text-4xl font-bold text-blue-600 mt-2">
+                <div className="text-4xl font-bold text-primary mt-2">
                   ₹799<span className="text-lg text-muted-foreground">/mo</span>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-blue-600 mb-4">Everything in Starter Plan, plus:</p>
+                <p className="text-sm font-medium text-primary mb-4">Everything in Starter Plan, plus:</p>
                 
                 <div className="flex items-start space-x-3">
                   <Check className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
@@ -184,7 +183,7 @@ const VirtualOfficeKochi = () => {
                   </div>
                 </div>
                 
-                <Button className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg font-semibold rounded-full shadow-lg">
+                <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full shadow-lg">
                   Choose Deluxe - ₹799/mo
                 </Button>
               </CardContent>
@@ -202,29 +201,29 @@ const VirtualOfficeKochi = () => {
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-8 h-8 text-blue-600" />
+                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-foreground">Prestigious Address</h3>
                 <p className="text-muted-foreground text-sm">Establish credibility with a prime Kochi business address</p>
               </div>
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CreditCard className="w-8 h-8 text-blue-600" />
+                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CreditCard className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-foreground">Cost Effective</h3>
                 <p className="text-muted-foreground text-sm">Save on expensive office rent and setup costs</p>
               </div>
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <FileText className="w-8 h-8 text-blue-600" />
+                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FileText className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-foreground">Legal Compliance</h3>
                 <p className="text-muted-foreground text-sm">Fully compliant for all legal and regulatory requirements</p>
               </div>
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-8 h-8 text-blue-600" />
+                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2 text-foreground">Professional Support</h3>
                 <p className="text-muted-foreground text-sm">Dedicated support for all your business needs</p>
@@ -248,14 +247,14 @@ const VirtualOfficeKochi = () => {
               <Button 
                 onClick={scrollToPlans}
                 size="lg" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg font-semibold rounded-full"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
               >
                 Choose Your Plan
               </Button>
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-6 text-lg font-semibold rounded-full"
+                className="border-primary text-primary hover:bg-primary/10 px-8 py-6 text-lg font-semibold rounded-full"
               >
                 Contact Us
               </Button>

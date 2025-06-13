@@ -17,7 +17,6 @@ const Hero = () => {
               <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
                 <span className="text-primary relative">
                   The Smarter Office
-                  <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary/70 rounded-full"></div>
                 </span>
                 {" "}for Modern Businesses.
               </h1>
