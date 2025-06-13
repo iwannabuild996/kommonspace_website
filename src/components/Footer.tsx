@@ -93,7 +93,7 @@ const Footer = () => {
                 <Link to="/virtual-office-kakkanad" className="block text-gray-300 hover:text-primary transition-colors">
                   Virtual Office Kakkanad
                 </Link>
-                <Link to="/virtual-office-startups" className="block text-gray-300 hover:text-primary transition-colors">
+                <Link to="/virtual-office-for-startups-kochi" className="block text-gray-300 hover:text-primary transition-colors">
                   For Startups
                 </Link>
                 <Link to="/company-registration-virtual-office-kochi" className="block text-gray-300 hover:text-primary transition-colors">

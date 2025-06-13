@@ -28,7 +28,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/virtual-office-kochi" element={<VirtualOfficeKochi />} />
           <Route path="/virtual-office-kakkanad" element={<VirtualOfficeKakkanad />} />
-          <Route path="/virtual-office-startups" element={<VirtualOfficeStartups />} />
+          <Route path="/virtual-office-for-startups-kochi" element={<VirtualOfficeStartups />} />
           <Route path="/company-registration-virtual-office-kochi" element={<CompanyRegistrationVirtualOffice />} />
           <Route path="/gst-registration-virtual-office-kochi" element={<GSTRegistrationVirtualOffice />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
