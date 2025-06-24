@@ -1,15 +1,13 @@
-
 import { Button } from "@/components/ui/button";
 import { Building2, MapPin, Shield } from "lucide-react";
-
 const Hero = () => {
   const scrollToPlans = () => {
     const plansSection = document.getElementById('virtual-office-plans');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
+    plansSection?.scrollIntoView({
+      behavior: 'smooth'
+    });
   };
-
-  return (
-    <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-16 pb-16">
+  return <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-16 pb-16">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
@@ -23,22 +21,12 @@ const Hero = () => {
               <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl leading-relaxed">
                 Get your company professionally represented—without the need for a physical office.
               </p>
-              <Button 
-                onClick={scrollToPlans}
-                size="lg" 
-                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              >
-                Explore Virtual Office Plans
-              </Button>
+              <Button onClick={scrollToPlans} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">Explore Office Plans</Button>
             </div>
             
             <div className="relative">
               <div className="rounded-2xl overflow-hidden shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                  alt="Modern office building representing professional business address"
-                  className="w-full h-[400px] object-cover"
-                />
+                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern office building representing professional business address" className="w-full h-[400px] object-cover" />
               </div>
               <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
                 <div className="flex items-center space-x-2">
@@ -76,8 +64,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
