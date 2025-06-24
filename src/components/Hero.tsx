@@ -18,9 +18,17 @@ const Hero = () => {
                 </span>
                 {" "}for Modern Businesses.
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl leading-relaxed">
-                Get your company professionally represented—without the need for a physical office.
-              </p>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl leading-relaxed">Get your company professionally represented with a premium coworking address.
+
+
+
+
+
+
+
+
+
+            </p>
               <Button onClick={scrollToPlans} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">Explore Office Plans</Button>
             </div>
             
