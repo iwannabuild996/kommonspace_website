@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const Footer = () => {
   const scrollToPlans = () => {
     const plansSection = document.getElementById('virtual-office-plans');
@@ -63,7 +62,8 @@ const Footer = () => {
               <div className="space-y-3">
                 <div className="flex items-center">
                   <MapPin className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                  <span className="text-gray-300">10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</span>
+                  <span className="text-gray-300">Loomian Developers Pvt Ltd,
+10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</span>
                 </div>
                 <div className="flex items-center">
                   <Phone className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
