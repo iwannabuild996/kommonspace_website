@@ -247,7 +247,12 @@ const VirtualOfficeKakkanad = () => {
                   <Check className="w-5 h-5 text-green-500" />
                   <span>Package collection</span>
                 </div>
-                <Button className="w-full mt-6">Get Started</Button>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Starter Plan (₹499/mo) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                >
+                  Get Started
+                </Button>
               </CardContent>
             </Card>
 
@@ -281,7 +286,12 @@ const VirtualOfficeKakkanad = () => {
                   <Check className="w-5 h-5 text-green-500" />
                   <span>Bank account opening support</span>
                 </div>
-                <Button className="w-full mt-6">Choose Deluxe</Button>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Deluxe Plan (₹799/mo) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                >
+                  Choose Deluxe
+                </Button>
               </CardContent>
             </Card>
           </div>

@@ -49,7 +49,10 @@ const VirtualOfficePlans = () => {
                   <p className="text-sm text-muted-foreground">We'll collect your mail and packages. Get instant notifications, pick them up anytime, or have them forwarded to you.</p>
                 </div>
               </div>
-              <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105">
+              <Button 
+                className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105"
+                onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Starter Plan (₹499/mo) for virtual office services. Please provide more details.', '_blank')}
+              >
                 Start with Starter Plan
               </Button>
             </CardContent>
@@ -107,7 +110,10 @@ const VirtualOfficePlans = () => {
                 </div>
               </div>
               
-              <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+              <Button 
+                className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+                onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Deluxe Plan (₹799/mo) for virtual office services. Please provide more details.', '_blank')}
+              >
                 Choose Deluxe Plan
               </Button>
             </CardContent>

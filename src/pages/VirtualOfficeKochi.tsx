@@ -134,7 +134,10 @@ const VirtualOfficeKochi = () => {
                     <p className="text-sm text-muted-foreground">Professional mail collection and notification service</p>
                   </div>
                 </div>
-                <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full">
+                <Button 
+                  className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Starter Plan (₹499/mo) for virtual office services in Kochi. Please provide more details.', '_blank')}
+                >
                   Get Started - ₹499/mo
                 </Button>
               </CardContent>
@@ -183,7 +186,10 @@ const VirtualOfficeKochi = () => {
                   </div>
                 </div>
                 
-                <Button className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full shadow-lg">
+                <Button 
+                  className="w-full mt-6 bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg font-semibold rounded-full shadow-lg"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Deluxe Plan (₹799/mo) for virtual office services in Kochi. Please provide more details.', '_blank')}
+                >
                   Choose Deluxe - ₹799/mo
                 </Button>
               </CardContent>

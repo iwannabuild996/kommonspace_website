@@ -316,7 +316,12 @@ const VirtualOfficeStartups = () => {
                   <Check className="w-5 h-5 text-green-500" />
                   <span>Use address for marketing</span>
                 </div>
-                <Button className="w-full mt-6">Start Your Startup</Button>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Starter Plan (₹499/mo) for virtual office services for my startup. Please provide more details.', '_blank')}
+                >
+                  Start Your Startup
+                </Button>
               </CardContent>
             </Card>
 
@@ -355,7 +360,12 @@ const VirtualOfficeStartups = () => {
                   <Check className="w-5 h-5 text-green-500" />
                   <span>Priority customer support</span>
                 </div>
-                <Button className="w-full mt-6">Choose Growth Plan</Button>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Startup Growth Plan (₹799/mo) for virtual office services for my startup. Please provide more details.', '_blank')}
+                >
+                  Choose Growth Plan
+                </Button>
               </CardContent>
             </Card>
           </div>
