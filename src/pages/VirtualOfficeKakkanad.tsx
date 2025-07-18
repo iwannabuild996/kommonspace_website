@@ -222,7 +222,7 @@ const VirtualOfficeKakkanad = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
             {/* Essential Plan */}
             <Card className="border-2 border-border hover:border-primary/30 transition-all">
               <CardHeader className="text-center">
@@ -292,7 +292,7 @@ const VirtualOfficeKakkanad = () => {
             </Card>
 
             {/* Professional Plan */}
-            <Card className="border-2 border-primary relative lg:col-span-1 md:col-span-2 lg:col-start-2">
+            <Card className="border-2 border-primary relative xl:col-span-1 lg:col-span-1 md:col-span-2">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                 <span className="bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
                   <Badge className="w-4 h-4" />
