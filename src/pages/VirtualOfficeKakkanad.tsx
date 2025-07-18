@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Building, Mail, Phone, Check, Star, Users, FileText } from "lucide-react";
+import { MapPin, Building, Mail, Phone, Check, Star, Users, FileText, Badge, CreditCard, Clock, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -201,7 +201,7 @@ const VirtualOfficeKakkanad = () => {
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Flexible Plans</h3>
                   <p className="text-muted-foreground">
-                    Choose from starter or deluxe plans based on your business requirements.
+                    Choose from 5 comprehensive annual plans designed for different business needs.
                   </p>
                 </div>
               </div>
@@ -218,79 +218,174 @@ const VirtualOfficeKakkanad = () => {
               Virtual Office Plans in Kakkanad
             </h2>
             <p className="text-xl text-muted-foreground">
-              Professional business solutions starting at just ₹499/month
+              Professional business solutions starting at just ₹5,999/year
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Starter Plan */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {/* Essential Plan */}
             <Card className="border-2 border-border hover:border-primary/30 transition-all">
               <CardHeader className="text-center">
-                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Building className="w-8 h-8 text-primary" />
+                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Building className="w-8 h-8 text-blue-600" />
                 </div>
-                <CardTitle className="text-2xl">Starter Plan</CardTitle>
-                <div className="text-4xl font-bold text-primary">
-                  ₹499<span className="text-lg text-muted-foreground">/mo</span>
+                <CardTitle className="text-2xl text-foreground">Essential Plan</CardTitle>
+                <div className="text-4xl font-bold text-blue-600 mt-2">
+                  ₹5,999<span className="text-lg text-muted-foreground">/year</span>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-green-500" />
-                  <span>Kakkanad business address</span>
+                  <span>Prime Location Address</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-green-500" />
-                  <span>Mail handling & forwarding</span>
+                  <span>Live Reception Support</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-green-500" />
-                  <span>Package collection</span>
+                  <span>Postage and Courier Handling</span>
                 </div>
                 <Button 
-                  className="w-full mt-6"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Starter Plan (₹499/mo) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                  className="w-full mt-6 bg-blue-600 hover:bg-blue-700"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Essential Plan (₹5,999/year) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
                 >
                   Get Started
                 </Button>
               </CardContent>
             </Card>
 
-            {/* Deluxe Plan */}
-            <Card className="border-2 border-primary relative">
+            {/* Standard Plan */}
+            <Card className="border-2 border-border hover:border-primary/30 transition-all">
+              <CardHeader className="text-center">
+                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FileText className="w-8 h-8 text-green-600" />
+                </div>
+                <CardTitle className="text-2xl text-foreground">Standard Plan</CardTitle>
+                <div className="text-4xl font-bold text-green-600 mt-2">
+                  ₹8,999<span className="text-lg text-muted-foreground">/year</span>
+                </div>
+                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm font-medium text-green-600 mb-4">Everything in Essential, plus:</p>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Company Registration Documents</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Bank Account Support</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Google Listing Assistance</span>
+                </div>
+                <Button 
+                  className="w-full mt-6 bg-green-600 hover:bg-green-700"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Standard Plan (₹8,999/year) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                >
+                  Choose Standard
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Professional Plan */}
+            <Card className="border-2 border-primary relative lg:col-span-1 md:col-span-2 lg:col-start-2">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-semibold">
+                <span className="bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
+                  <Badge className="w-4 h-4" />
                   Most Popular
                 </span>
               </div>
               <CardHeader className="text-center pt-8">
                 <div className="bg-primary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Building className="w-8 h-8 text-primary-foreground" />
+                  <CreditCard className="w-8 h-8 text-primary-foreground" />
                 </div>
-                <CardTitle className="text-2xl">Deluxe Plan</CardTitle>
-                <div className="text-4xl font-bold text-primary">
-                  ₹799<span className="text-lg text-muted-foreground">/mo</span>
+                <CardTitle className="text-2xl text-foreground">Professional Plan</CardTitle>
+                <div className="text-4xl font-bold text-primary mt-2">
+                  ₹11,999<span className="text-lg text-muted-foreground">/year</span>
                 </div>
+                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-primary mb-4">Everything in Starter, plus:</p>
+                <p className="text-sm font-medium text-primary mb-4">Everything in Standard, plus:</p>
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-green-500" />
-                  <span>GST registration support</span>
+                  <span>GST Registration</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-green-500" />
-                  <span>Company registration assistance</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Bank account opening support</span>
+                  <span>Signage/Name Board</span>
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Deluxe Plan (₹799/mo) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Professional Plan (₹11,999/year) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
                 >
-                  Choose Deluxe
+                  Choose Professional
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Business Plus Plan */}
+            <Card className="border-2 border-border hover:border-primary/30 transition-all">
+              <CardHeader className="text-center">
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Phone className="w-8 h-8 text-purple-600" />
+                </div>
+                <CardTitle className="text-2xl text-foreground">Business Plus Plan</CardTitle>
+                <div className="text-4xl font-bold text-purple-600 mt-2">
+                  ₹14,999<span className="text-lg text-muted-foreground">/year</span>
+                </div>
+                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm font-medium text-purple-600 mb-4">Everything in Professional, plus:</p>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Local Landline Number</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Meeting Room Access 2 Hours/Month</span>
+                </div>
+                <Button 
+                  className="w-full mt-6 bg-purple-600 hover:bg-purple-700"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Business Plus Plan (₹14,999/year) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                >
+                  Choose Business Plus
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Enterprise Plan */}
+            <Card className="border-2 border-border hover:border-primary/30 transition-all">
+              <CardHeader className="text-center">
+                <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="w-8 h-8 text-orange-600" />
+                </div>
+                <CardTitle className="text-2xl text-foreground">Enterprise Plan</CardTitle>
+                <div className="text-4xl font-bold text-orange-600 mt-2">
+                  ₹17,999<span className="text-lg text-muted-foreground">/year</span>
+                </div>
+                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm font-medium text-orange-600 mb-4">Everything in Business Plus, plus:</p>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Meeting Room Access 4 Hours/Month</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Check className="w-5 h-5 text-green-500" />
+                  <span>Workstation Access 40 Hours/Month</span>
+                </div>
+                <Button 
+                  className="w-full mt-6 bg-orange-600 hover:bg-orange-700"
+                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Enterprise Plan (₹17,999/year) for virtual office services in Kakkanad. Please provide more details.', '_blank')}
+                >
+                  Choose Enterprise
                 </Button>
               </CardContent>
             </Card>
