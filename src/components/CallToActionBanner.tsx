@@ -21,7 +21,7 @@ const CallToActionBanner = () => {
               size="lg" 
               className="bg-white text-primary hover:bg-primary-foreground/90 px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
             >
-              Get Started with ₹499/mo
+              Get Started with ₹5,999/year
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
             

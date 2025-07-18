@@ -19,7 +19,7 @@ const Testimonials = () => {
     {
       name: "Sneha Thomas",
       business: "E-commerce Startup",
-      quote: "Starting at just ₹499, this service is incredibly affordable. The business address legitimized our online store, and customers trust us more. Best investment for any small business owner."
+      quote: "Starting at just ₹5,999/year, this service is incredibly affordable. The business address legitimized our online store, and customers trust us more. Best investment for any small business owner."
     }
   ];
 

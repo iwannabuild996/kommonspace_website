@@ -14,11 +14,11 @@ const VirtualOfficeKakkanad = () => {
     // Update meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹499/month.');
+      metaDescription.setAttribute('content', 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹499/month.';
+      meta.content = 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -38,7 +38,7 @@ const VirtualOfficeKakkanad = () => {
       "telephone": "+919633611224",
       "email": "hello@kommonspace.com",
       "description": "Professional virtual office services in Kakkanad, Kochi with business address, mail handling, and registration support.",
-      "priceRange": "₹499-₹799"
+      "priceRange": "₹5,999-₹17,999"
     };
 
     const script = document.createElement('script');

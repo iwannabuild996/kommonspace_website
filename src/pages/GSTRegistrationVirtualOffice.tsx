@@ -82,7 +82,7 @@ const GSTRegistrationVirtualOffice = () => {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Select our Deluxe plan (₹799/mo) that includes GST registration assistance and virtual office address for GSTIN application.</p>
+                    <p className="text-muted-foreground">Select our Professional plan (₹11,999/year) that includes GST registration assistance and virtual office address for GSTIN application.</p>
                   </CardContent>
                 </Card>
 

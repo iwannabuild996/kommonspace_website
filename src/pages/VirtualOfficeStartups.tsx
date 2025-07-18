@@ -14,11 +14,11 @@ const VirtualOfficeStartups = () => {
     // Update meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹499/month. Start your entrepreneurial journey today.');
+      metaDescription.setAttribute('content', 'Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹5,999/year. Start your entrepreneurial journey today.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹499/month. Start your entrepreneurial journey today.';
+      meta.content = 'Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹5,999/year. Start your entrepreneurial journey today.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -42,7 +42,7 @@ const VirtualOfficeStartups = () => {
       "description": "Affordable virtual office solutions designed specifically for startups in Kochi. Professional business address, mail handling, GST registration support.",
       "offers": {
         "@type": "Offer",
-        "priceRange": "₹499-₹799",
+        "priceRange": "₹5,999-₹17,999",
         "priceCurrency": "INR"
       },
       "audience": {

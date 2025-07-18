@@ -59,18 +59,18 @@ const Navbar = () => {
                           className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer"
                           onClick={() => scrollToSection('virtual-office-plans')}
                         >
-                          <div className="text-sm font-medium leading-none">Starter Plan - ₹499/mo</div>
+                          <div className="text-sm font-medium leading-none">Essential Plan - ₹5,999/year</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            Business address and mail handling
+                            Prime location address and reception support
                           </p>
                         </NavigationMenuLink>
                         <NavigationMenuLink 
                           className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer"
                           onClick={() => scrollToSection('virtual-office-plans')}
                         >
-                          <div className="text-sm font-medium leading-none">Deluxe Plan - ₹799/mo</div>
+                          <div className="text-sm font-medium leading-none">Professional Plan - ₹11,999/year</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            Full business support with registrations
+                            Complete business support with GST registration
                           </p>
                         </NavigationMenuLink>
                         <NavigationMenuLink asChild>
