@@ -44,7 +44,7 @@ const GSTRegistrationVirtualOffice = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-24 pb-16">
+      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/20 pt-24 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
@@ -178,7 +178,7 @@ const GSTRegistrationVirtualOffice = () => {
       </section>
 
       {/* GST Registration Types */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-primary/10">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold text-center text-foreground mb-12">
@@ -324,7 +324,7 @@ const GSTRegistrationVirtualOffice = () => {
       </section>
 
       {/* Timeline & Fees */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-100">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12">
@@ -511,7 +511,7 @@ const GSTRegistrationVirtualOffice = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold rounded-full"
+                className="border-tertiary bg-tertiary text-black hover:bg-white px-8 py-6 text-lg font-semibold rounded-full"
               >
                 <Phone className="w-5 h-5 mr-2" />
                 Get Expert Help

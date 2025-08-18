@@ -9,7 +9,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Building2, Users, FileText, Phone, Menu } from "lucide-react";
+import { Building2, Users, FileText, Phone, Menu, Globe, MessageSquareText } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -23,8 +23,8 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
-      <div className="container mx-auto px-4">
+    <nav className="bg-white backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+      <div className="mx-auto max-w-7xl py-2 px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
@@ -38,12 +38,12 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent">
-                    <Building2 className="w-4 h-4 mr-2" />
+                  <NavigationMenuTrigger className="bg-transparent hover:text-primary">
+                    <Globe className="w-4 h-4 mr-2" />
                     Virtual Office
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -86,7 +86,7 @@ const Navbar = () => {
                         </NavigationMenuLink>
                         <NavigationMenuLink asChild>
                           <Link 
-                            to="/virtual-office-startups"
+                            to="/virtual-office-for-startups-kochi"
                             className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                           >
                             <div className="text-sm font-medium leading-none">For Startups</div>
@@ -101,7 +101,7 @@ const Navbar = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent">
+                  <NavigationMenuTrigger className="bg-transparent hover:text-primary">
                     <FileText className="w-4 h-4 mr-2" />
                     Services
                   </NavigationMenuTrigger>
@@ -143,7 +143,7 @@ const Navbar = () => {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink 
-                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    className={navigationMenuTriggerStyle() + " cursor-pointer hover:text-primary bg-transparent"}
                     onClick={() => scrollToSection('coworking-teaser')}
                   >
                     <Users className="w-4 h-4 mr-2" />
@@ -153,17 +153,17 @@ const Navbar = () => {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink 
-                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    className={navigationMenuTriggerStyle() + " cursor-pointer hover:text-primary bg-transparent"}
                     onClick={() => scrollToSection('testimonials')}
                   >
-                    <FileText className="w-4 h-4 mr-2" />
+                    <MessageSquareText className="w-4 h-4 mr-2" />
                     Testimonials
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
                   <NavigationMenuLink 
-                    className={navigationMenuTriggerStyle() + " cursor-pointer"}
+                    className={navigationMenuTriggerStyle() + " cursor-pointer hover:text-primary bg-transparent"}
                     onClick={() => scrollToSection('contact')}
                   >
                     <Phone className="w-4 h-4 mr-2" />
@@ -175,14 +175,14 @@ const Navbar = () => {
 
             <Button 
               onClick={() => scrollToSection('virtual-office-plans')}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="bg-tertiary text-black hover:bg-transparent font-semibold  rounded-full border-tertiary border-2"
             >
               Get Started
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -195,11 +195,11 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
-            <div className="space-y-2">
+          <div className="lg:hidden py-2 border-gray-200 border-t">
+            <div className="space-y-2 ">
               <Button
                 variant="ghost"
-                className="w-full justify-start"
+                className="w-full justify-start "
                 onClick={() => scrollToSection('virtual-office-plans')}
               >
                 <Building2 className="w-4 h-4 mr-2" />
@@ -271,7 +271,7 @@ const Navbar = () => {
               </Button>
               <Button 
                 onClick={() => scrollToSection('virtual-office-plans')}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4"
+                className="w-full border-2 border-tertiary text-black bg-tertiary hover:bg-transparent mt-4 rounded-full font-semibold"
               >
                 Get Started
               </Button>

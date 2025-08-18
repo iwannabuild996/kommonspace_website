@@ -44,20 +44,20 @@ const CompanyRegistrationVirtualOffice = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-24 pb-16">
+      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/20 pt-24 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight md:leading-normal">
               How to Register a Company with <span className="text-primary">Virtual Office in Kochi</span>
             </h1>
-            <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
               Complete step-by-step guide to register your company using a virtual office address in Kochi. 
               Legal, compliant, and hassle-free business registration process.
             </p>
             <Button 
               onClick={scrollToPlans}
               size="lg" 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
+              className="border-2 border-tertiary bg-tertiary hover:bg-transparent text-black px-8 py-6 text-lg font-semibold rounded-full"
             >
               Start Registration Process
             </Button>
@@ -178,7 +178,7 @@ const CompanyRegistrationVirtualOffice = () => {
       </section>
 
       {/* Required Documents */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-primary/10">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold text-center text-foreground mb-12">
@@ -293,28 +293,28 @@ const CompanyRegistrationVirtualOffice = () => {
               <div>
                 <h3 className="text-2xl font-bold text-foreground mb-6">Registration Timeline</h3>
                 <div className="space-y-4">
-                  <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-4 p-4 bg-gray-200 rounded-lg">
                     <div className="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-sm">1-2</div>
                     <div>
                       <h4 className="font-semibold">Days 1-2: Name Approval</h4>
                       <p className="text-sm text-muted-foreground">RUN application and approval</p>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-4 p-4 bg-gray-200 rounded-lg">
                     <div className="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-sm">3-5</div>
                     <div>
                       <h4 className="font-semibold">Days 3-5: DSC & DIN</h4>
                       <p className="text-sm text-muted-foreground">Digital signature and director identification</p>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-4 p-4 bg-gray-200 rounded-lg">
                     <div className="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-sm">6-10</div>
                     <div>
                       <h4 className="font-semibold">Days 6-10: Documentation</h4>
                       <p className="text-sm text-muted-foreground">MOA, AOA preparation and filing</p>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-4 p-4 bg-gray-200 rounded-lg">
                     <div className="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-sm">10-15</div>
                     <div>
                       <h4 className="font-semibold">Days 10-15: Incorporation</h4>
@@ -470,9 +470,9 @@ const CompanyRegistrationVirtualOffice = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold rounded-full"
+                className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6 text-lg font-semibold rounded-full"
               >
-                <Phone className="w-5 h-5 mr-2" />
+                <Phone className="w-5 h-5" />
                 Call Expert
               </Button>
             </div>

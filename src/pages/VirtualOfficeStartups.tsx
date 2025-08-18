@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
+import VirtualOfficePlans from "@/components/VirtualOfficePlans";
 
 const VirtualOfficeStartups = () => {
   useEffect(() => {
@@ -74,7 +75,7 @@ const VirtualOfficeStartups = () => {
       <section className="bg-gradient-to-br from-primary/10 to-primary/5 py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Virtual Office for <span className="text-primary">Startups</span> in Kochi
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
@@ -82,13 +83,13 @@ const VirtualOfficeStartups = () => {
               complete registration support, and all the tools you need to establish credibility from day one.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={scrollToPlans} size="lg" className="bg-primary hover:bg-primary/90">
-                <Lightbulb className="w-5 h-5 mr-2" />
+              <Button onClick={scrollToPlans} className="bg-primary hover:bg-primary/90 px-8 py-6 font-semibold rounded-full">
+                <Lightbulb className="w-7 h-7" />
                 Start Your Journey
               </Button>
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="outline" className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6 font-semibold rounded-full" asChild>
                 <Link to="/virtual-office-kochi">
-                  <MapPin className="w-5 h-5 mr-2" />
+                  <MapPin className="w-7 h-7" />
                   All Virtual Office Locations
                 </Link>
               </Button>
@@ -107,7 +108,7 @@ const VirtualOfficeStartups = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="border-border hover:border-primary/30 transition-colors">
                 <CardHeader>
-                  <TrendingUp className="w-12 h-12 text-primary mb-4" />
+                  <TrendingUp className="w-8 h-8 text-tertiary mb-2" />
                   <CardTitle>Cost-Effective Launch</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -120,7 +121,7 @@ const VirtualOfficeStartups = () => {
 
               <Card className="border-border hover:border-primary/30 transition-colors">
                 <CardHeader>
-                  <Shield className="w-12 h-12 text-primary mb-4" />
+                  <Shield className="w-8 h-8 text-tertiary mb-2" />
                   <CardTitle>Professional Credibility</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -133,7 +134,7 @@ const VirtualOfficeStartups = () => {
 
               <Card className="border-border hover:border-primary/30 transition-colors">
                 <CardHeader>
-                  <Clock className="w-12 h-12 text-primary mb-4" />
+                  <Clock className="w-8 h-8 text-tertiary mb-2" />
                   <CardTitle>Quick Setup</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -275,188 +276,7 @@ const VirtualOfficeStartups = () => {
       </section>
 
       {/* Plans Section */}
-      <section id="startup-plans" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Startup-Friendly Virtual Office Plans
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              Comprehensive annual plans designed for startups and growing businesses
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
-            {/* Essential Plan */}
-            <Card className="border-2 border-border hover:border-primary/30 transition-all">
-              <CardHeader className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Lightbulb className="w-8 h-8 text-blue-600" />
-                </div>
-                <CardTitle className="text-2xl text-foreground">Essential Plan</CardTitle>
-                <div className="text-4xl font-bold text-blue-600 mt-2">
-                  ₹5,999<span className="text-lg text-muted-foreground">/year</span>
-                </div>
-                <p className="text-sm text-muted-foreground">Perfect for early-stage startups</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Prime Location Address</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Live Reception Support</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Postage and Courier Handling</span>
-                </div>
-                <Button 
-                  className="w-full mt-6 bg-blue-600 hover:bg-blue-700"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Essential Plan (₹5,999/year) for virtual office services for my startup. Please provide more details.', '_blank')}
-                >
-                  Start Your Startup
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Standard Plan */}
-            <Card className="border-2 border-border hover:border-primary/30 transition-all">
-              <CardHeader className="text-center">
-                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <FileText className="w-8 h-8 text-green-600" />
-                </div>
-                <CardTitle className="text-2xl text-foreground">Standard Plan</CardTitle>
-                <div className="text-4xl font-bold text-green-600 mt-2">
-                  ₹8,999<span className="text-lg text-muted-foreground">/year</span>
-                </div>
-                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-green-600 mb-4">Everything in Essential, plus:</p>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Company Registration Documents</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Bank Account Support</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Google Listing Assistance</span>
-                </div>
-                <Button 
-                  className="w-full mt-6 bg-green-600 hover:bg-green-700"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Standard Plan (₹8,999/year) for virtual office services for my startup. Please provide more details.', '_blank')}
-                >
-                  Choose Standard
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Professional Plan */}
-            <Card className="border-2 border-primary relative xl:col-span-1 lg:col-span-1 md:col-span-2">
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
-                  <Badge className="w-4 h-4" />
-                  Recommended for Startups
-                </span>
-              </div>
-              <CardHeader className="text-center pt-8">
-                <div className="bg-primary w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CreditCard className="w-8 h-8 text-primary-foreground" />
-                </div>
-                <CardTitle className="text-2xl text-foreground">Professional Plan</CardTitle>
-                <div className="text-4xl font-bold text-primary mt-2">
-                  ₹11,999<span className="text-lg text-muted-foreground">/year</span>
-                </div>
-                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-primary mb-4">Everything in Standard, plus:</p>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>GST Registration</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Signage/Name Board</span>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Professional Plan (₹11,999/year) for virtual office services for my startup. Please provide more details.', '_blank')}
-                >
-                  Choose Professional
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Business Plus Plan */}
-            <Card className="border-2 border-border hover:border-primary/30 transition-all">
-              <CardHeader className="text-center">
-                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-8 h-8 text-purple-600" />
-                </div>
-                <CardTitle className="text-2xl text-foreground">Business Plus Plan</CardTitle>
-                <div className="text-4xl font-bold text-purple-600 mt-2">
-                  ₹14,999<span className="text-lg text-muted-foreground">/year</span>
-                </div>
-                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-purple-600 mb-4">Everything in Professional, plus:</p>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Local Landline Number</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Meeting Room Access 2 Hours/Month</span>
-                </div>
-                <Button 
-                  className="w-full mt-6 bg-purple-600 hover:bg-purple-700"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Business Plus Plan (₹14,999/year) for virtual office services for my startup. Please provide more details.', '_blank')}
-                >
-                  Choose Business Plus
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Enterprise Plan */}
-            <Card className="border-2 border-border hover:border-primary/30 transition-all">
-              <CardHeader className="text-center">
-                <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Shield className="w-8 h-8 text-orange-600" />
-                </div>
-                <CardTitle className="text-2xl text-foreground">Enterprise Plan</CardTitle>
-                <div className="text-4xl font-bold text-orange-600 mt-2">
-                  ₹17,999<span className="text-lg text-muted-foreground">/year</span>
-                </div>
-                <p className="text-sm text-orange-600 font-medium">+ ₹500 Stamp Paper Fee</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm font-medium text-orange-600 mb-4">Everything in Business Plus, plus:</p>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Meeting Room Access 4 Hours/Month</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-green-500" />
-                  <span>Workstation Access 40 Hours/Month</span>
-                </div>
-                <Button 
-                  className="w-full mt-6 bg-orange-600 hover:bg-orange-700"
-                  onClick={() => window.open('https://wa.me/919633611224?text=Hi, I am interested in the Enterprise Plan (₹17,999/year) for virtual office services for my startup. Please provide more details.', '_blank')}
-                >
-                  Choose Enterprise
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+      <VirtualOfficePlans />
 
       {/* FAQ Section */}
       <section className="py-20">
@@ -498,12 +318,12 @@ const VirtualOfficeStartups = () => {
               Join the growing community of successful startups who started their journey with KommonSpace.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90">
-                <Phone className="w-5 h-5 mr-2" />
+              <Button  className="bg-primary hover:bg-primary/90 px-8 py-6 font-semibold rounded-full">
+                <Phone className="w-5 h-5" />
                 Call +919633611224
               </Button>
-              <Button variant="outline" size="lg">
-                <Mail className="w-5 h-5 mr-2" />
+              <Button variant="outline"  className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6  font-semibold rounded-full">
+                <Mail className="w-5 h-5" />
                 Email Us Today
               </Button>
             </div>
