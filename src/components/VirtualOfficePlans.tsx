@@ -120,7 +120,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
   return (
     <Card
       className={
-        "relative border-2 transition-all duration-300 bg-white hover:shadow-xl h-full flex flex-col" +
+        "relative border-2  transition-all duration-300 bg-white hover:shadow-xl h-full flex flex-col" +
         (isPrimary
           ? " border-primary hover:border-primary/80 bg-gradient-to-br from-primary/5 to-white"
           : " border-border hover:border-primary/30")
@@ -167,12 +167,12 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
 
         <Button
           className={
-            "w-full mt-6 py-4 text-sm font-semibold rounded-full transition-all duration-300 px-8 py-6 text-md font-semibold" +
+            "w-full mt-6 py-4 border-2 text-sm font-semibold rounded-full transition-all duration-300 px-8 py-6 text-md font-semibold" +
             (isPrimary
               ? " border-2 border-primary bg-primary hover:bg-white hover:text-primary"
               : plan.highlightColor === "tertiary"
-              ? "border-2 border-tertiary bg-tertiary text-black hover:bg-white hover:text-black"
-              : "border-2 border-gray-900 bg-gray-900 text-white hover:bg-white hover:text-gray-900")
+              ? " border-tertiary bg-tertiary text-black hover:bg-white hover:text-black"
+              : " border-gray-900 bg-gray-900 text-white hover:bg-transparent hover:text-gray-900")
           }
           onClick={() =>
             window.open(

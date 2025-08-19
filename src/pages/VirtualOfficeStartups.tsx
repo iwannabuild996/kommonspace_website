@@ -83,11 +83,11 @@ const VirtualOfficeStartups = () => {
               complete registration support, and all the tools you need to establish credibility from day one.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={scrollToPlans} className="bg-primary hover:bg-primary/90 px-8 py-6 font-semibold rounded-full">
+              <Button onClick={scrollToPlans} className="border-2 text-md border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 font-semibold rounded-full">
                 <Lightbulb className="w-7 h-7" />
                 Start Your Journey
               </Button>
-              <Button variant="outline" className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6 font-semibold rounded-full" asChild>
+              <Button variant="outline" className="border-tertiary bg-transparent border-2 text-md text-black hover:bg-tertiary px-8 py-6 font-semibold rounded-full" asChild>
                 <Link to="/virtual-office-kochi">
                   <MapPin className="w-7 h-7" />
                   All Virtual Office Locations
@@ -318,11 +318,11 @@ const VirtualOfficeStartups = () => {
               Join the growing community of successful startups who started their journey with KommonSpace.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button  className="bg-primary hover:bg-primary/90 px-8 py-6 font-semibold rounded-full">
+              <Button  className="border-2 border-primary text-white hover:bg-transparent hover:text-primary bg-primary text-md px-8 py-6 font-semibold rounded-full">
                 <Phone className="w-5 h-5" />
                 Call +919633611224
               </Button>
-              <Button variant="outline"  className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6  font-semibold rounded-full">
+              <Button variant="outline"  className="border-tertiary bg-transparent border-2 text-black hover:bg-tertiary px-8 py-6  font-semibold rounded-full text-md">
                 <Mail className="w-5 h-5" />
                 Email Us Today
               </Button>

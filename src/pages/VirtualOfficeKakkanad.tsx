@@ -73,10 +73,10 @@ const VirtualOfficeKakkanad = () => {
               Get a prestigious business address, mail handling, and complete business support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={scrollToPlans} size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 py-6 text-md font-semibold">
+              <Button onClick={scrollToPlans} size="lg" className="border-2 border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 text-md font-semibold rounded-full">
                 View Plans & Pricing
               </Button>
-              <Button variant="outline" size="lg" asChild className="rounded-full px-8 py-6 text-md font-semibold">
+              <Button  size="lg" asChild className="bg-transparent rounded-full px-8 py-6 text-black text-md font-semibold border-2 border-tertiary hover:bg-tertiary">
                 <Link to="/virtual-office-kochi">
                   <MapPin className="w-8 h-8 " />
                   Explore All Locations
@@ -225,11 +225,11 @@ const VirtualOfficeKakkanad = () => {
               Join hundreds of businesses who trust KommonSpace for their virtual office needs in Kakkanad.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 py-6 text-md font-semibold">
+              <Button size="lg" className="border-2 border-primary hover:bg-transparent hover:border-primary hover:text-primary rounded-full px-8 py-6 text-md font-semibold">
                 <Phone className="w-5 h-5" />
                 Call +919633611224
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full px-8 py-6 text-md font-semibold">
+              <Button variant="outline" size="lg" className="border-2 border-tertiary bg-transparent hover:bg-tertiary rounded-full px-8 py-6 text-md font-semibold">
                 <Mail className="w-5 h-5" />
                 Email Us
               </Button>

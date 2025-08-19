@@ -40,7 +40,7 @@ const CoworkingTeaser = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-tertiary font-semibold text-black bg-tertiary hover:bg-tertiary/90 hover:border-tertiary px-8 py-6 text-lg rounded-full"
+                className="border-2 border-tertiary font-semibold text-black bg-tertiary hover:bg-transparent hover:border-tertiary px-8 py-6 text-lg rounded-full"
               >
                 Explore Our Space
               </Button>

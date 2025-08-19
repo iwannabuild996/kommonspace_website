@@ -7,7 +7,7 @@ const CallToActionBanner = () => {
     <section className="py-20 bg-gradient-to-r from-primary to-primary/80">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-6 leading-[1.4]">
             Ready to Establish Your Business Identity 
             <span className="block text-primary-foreground/80">the Smart Way?</span>
           </h2>
@@ -19,7 +19,7 @@ const CallToActionBanner = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               size="lg" 
-              className="bg-white border-2 border-grey-200 text-primary hover:text-tertiary px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
+              className="bg-white border-2 border-white text-primary hover:text-tertiary px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
             >
               Get Started with ₹5,999/year
               <ArrowRight className="w-5 h-5 ml-2" />
@@ -27,8 +27,7 @@ const CallToActionBanner = () => {
             
             <Button 
               size="lg" 
-              variant="outline"
-              className="border-2 border-tertiary bg-tertiary text-black hover:bg-tertiary hover:bg-white px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
+              className=" bg-tertiary text-black hover:bg-tertiary hover:bg-white px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
             >
               Schedule a Call
             </Button>

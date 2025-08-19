@@ -463,14 +463,13 @@ const CompanyRegistrationVirtualOffice = () => {
               <Button 
                 onClick={scrollToPlans}
                 size="lg" 
-                className="bg-white text-primary hover:bg-gray-100 px-8 py-6 text-lg font-semibold rounded-full"
+                className="bg-white text-primary hover:bg-gray-100 px-8 py-6 text-md font-semibold rounded-full"
               >
                 Start Registration Now
               </Button>
               <Button 
-                variant="outline" 
                 size="lg" 
-                className="border-tertiary bg-tertiary border-2 text-black hover:bg-white px-8 py-6 text-lg font-semibold rounded-full"
+                className=" bg-tertiary text-black hover:bg-white px-8 py-6 text-md font-semibold rounded-full"
               >
                 <Phone className="w-5 h-5" />
                 Call Expert
