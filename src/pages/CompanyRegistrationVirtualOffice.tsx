@@ -1,48 +1,28 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, FileText, Building, Clock, Shield, Users, ArrowRight, Phone } from "lucide-react";
+import { FileText, Building, Clock, Shield, Users, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 const CompanyRegistrationVirtualOffice = () => {
-  useEffect(() => {
-    // SEO Meta Tags
-    document.title = "How to Register a Company with Virtual Office in Kochi | Complete Guide 2024";
-    
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Complete step-by-step guide to register your company with a virtual office in Kochi. Legal compliance, documentation, and expert assistance for business registration in Kerala.');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = 'Complete step-by-step guide to register your company with a virtual office in Kochi. Legal compliance, documentation, and expert assistance for business registration in Kerala.';
-      document.head.appendChild(meta);
-    }
-
-    // Keywords
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', 'company registration Kochi, virtual office company registration, business registration Kerala, ROC registration Kochi, private limited company registration, virtual address company registration');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = 'company registration Kochi, virtual office company registration, business registration Kerala, ROC registration Kochi, private limited company registration, virtual address company registration';
-      document.head.appendChild(meta);
-    }
-  }, []);
-
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('contact');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Helmet>
+        <title>How to Register a Company with Virtual Office in Kochi | Complete Guide 2024</title>
+        <meta name="description" content="Complete step-by-step guide to register your company with a virtual office in Kochi. Legal compliance, documentation, and expert assistance for business registration in Kerala." />
+        <link rel="canonical" href={`${window.location.origin}/company-registration-virtual-office`} />
       
+        <meta property="og:title" content="How to Register a Company with Virtual Office in Kochi | Complete Guide 2024" />
+        <meta property="og:description" content="Complete step-by-step guide to register your company with a virtual office in Kochi. Legal compliance, documentation, and expert assistance for business registration in Kerala." />
+
+        <meta property="og:url" content={`${window.location.origin}/company-registration-virtual-office`} />
+
+        <meta name="twitter:title" content="How to Register a Company with Virtual Office in Kochi | Complete Guide 2024" />
+        <meta name="twitter:description" content="Complete step-by-step guide to register your company with a virtual office in Kochi. Legal compliance, documentation, and expert assistance for business registration in Kerala." />
+      </Helmet>
+      <Navbar />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/20 pt-24 pb-16">
         <div className="container mx-auto px-4">
@@ -55,7 +35,12 @@ const CompanyRegistrationVirtualOffice = () => {
               Legal, compliant, and hassle-free business registration process.
             </p>
             <Button 
-              onClick={scrollToPlans}
+              onClick={() =>
+                window.open(
+                  `https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi`,
+                  "_blank"
+                )
+              }
               size="lg" 
               className="border-2 border-tertiary bg-tertiary hover:bg-transparent text-black px-8 py-6 text-lg font-semibold rounded-full"
             >
@@ -461,7 +446,12 @@ const CompanyRegistrationVirtualOffice = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                onClick={scrollToPlans}
+                onClick={() =>
+                  window.open(
+                    `https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi`,
+                    "_blank"
+                  )
+                }
                 size="lg" 
                 className="bg-white text-primary hover:bg-gray-100 px-8 py-6 text-md font-semibold rounded-full"
               >

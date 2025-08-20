@@ -1,66 +1,55 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Building, Mail, Phone, Check, Star, Users, FileText, Badge, CreditCard, Clock, Shield } from "lucide-react";
+import { MapPin, Building, Mail, Phone, Check, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useEffect } from "react";
 import VirtualOfficePlans from "@/components/VirtualOfficePlans";
+import { Helmet } from "react-helmet-async";
 
 const VirtualOfficeKakkanad = () => {
-  useEffect(() => {
-    document.title = "Virtual Office in Kakkanad - Professional Business Address | KommonSpace";
-
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year.');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = 'Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year.';
-      document.getElementsByTagName('head')[0].appendChild(meta);
-    }
-
-    // Add structured data
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "KommonSpace Virtual Office Kakkanad",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "10/1744, 1st Floor, Sowbhagya building, Athani",
-        "addressLocality": "Kakkanad",
-        "addressRegion": "Kerala",
-        "postalCode": "682030",
-        "addressCountry": "IN"
-      },
-      "telephone": "+919633611224",
-      "email": "hello@kommonspace.com",
-      "description": "Professional virtual office services in Kakkanad, Kochi with business address, mail handling, and registration support.",
-      "priceRange": "₹5,999-₹17,999"
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(structuredData);
-    document.head.appendChild(script);
-
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
-
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('kakkanad-plans');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
+  const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "KommonSpace Virtual Office Kakkanad",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "10/1744, 1st Floor, Sowbhagya building, Athani",
+      "addressLocality": "Kakkanad",
+      "addressRegion": "Kerala",
+      "postalCode": "682030",
+      "addressCountry": "IN"
+    },
+    "telephone": "+919633611224",
+    "email": "hello@kommonspace.com",
+    "description": "Professional virtual office services in Kakkanad, Kochi with business address, mail handling, and registration support.",
+    "priceRange": "₹5,999-₹17,999"
   };
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Helmet>
+        <title>Virtual Office in Kakkanad - Professional Business Address | KommonSpace</title>
+        <meta
+          name="description"
+          content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year."
+        />
+        <link rel="canonical" href={canonicalUrl} />
 
+        <meta property="og:title" content="Virtual Office in Kakkanad - Professional Business Address | KommonSpace" />
+        <meta property="og:description" content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year." />
+
+        <meta property="og:url" content={canonicalUrl} />
+
+        <meta name="twitter:title" content="Virtual Office in Kakkanad - Professional Business Address | KommonSpace" />
+        <meta name="twitter:description" content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year." />
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+      <Navbar />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 to-primary/5 py-20">
         <div className="container mx-auto px-4">
@@ -73,10 +62,12 @@ const VirtualOfficeKakkanad = () => {
               Get a prestigious business address, mail handling, and complete business support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={scrollToPlans} size="lg" className="border-2 border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 text-md font-semibold rounded-full">
-                View Plans & Pricing
-              </Button>
-              <Button  size="lg" asChild className="bg-transparent rounded-full px-8 py-6 text-black text-md font-semibold border-2 border-tertiary hover:bg-tertiary">
+              <a href="#virtual-office-plans">
+                <Button size="lg" className="border-2 border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 text-md font-semibold rounded-full">
+                  View Plans & Pricing
+                </Button>
+              </a>
+              <Button size="lg" asChild className="bg-transparent rounded-full px-8 py-6 text-black text-md font-semibold border-2 border-tertiary hover:bg-tertiary">
                 <Link to="/virtual-office-kochi">
                   <MapPin className="w-8 h-8 " />
                   Explore All Locations

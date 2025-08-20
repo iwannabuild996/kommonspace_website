@@ -1,20 +1,35 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, MapPin, Mail, Building, FileText, CreditCard, Phone, Clock, Shield, Users, Badge } from "lucide-react";
+import { Check, MapPin, Building, FileText, CreditCard, Shield, Users, Link } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VirtualOfficePlans from "@/components/VirtualOfficePlans";
+import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const VirtualOfficeKochi = () => {
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('plans');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Helmet>
+        <title>Virtual Office in Kochi | KommonSpace</title>
+        <meta
+          name="description"
+          content="Get a virtual office in Kochi with KommonSpace. Establish your business presence in Kochi with our premium virtual office services."
+        />
+        <link rel="canonical" href={`${window.location.origin}/virtual-office-kochi`} />
       
+        <meta property="og:title" content="Virtual Office in Kochi | KommonSpace" />
+        <meta property="og:description" content="Get a virtual office in Kochi with KommonSpace. Establish your business presence in Kochi with our premium virtual office services." />
+
+        <meta property="og:url" content={`${window.location.origin}/virtual-office-kochi`} />
+
+        <meta name="twitter:title" content="Virtual Office in Kochi | KommonSpace" />
+        <meta name="twitter:description" content="Get a virtual office in Kochi with KommonSpace. Establish your business presence in Kochi with our premium virtual office services." />
+      </Helmet>
+      <Navbar />
+    
+
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 pt-24 pb-16">
         <div className="container mx-auto px-4">
@@ -23,16 +38,17 @@ const VirtualOfficeKochi = () => {
               Virtual Office in <span className="text-primary">Kochi, Kerala</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Establish your business presence in Kochi with our premium virtual office services. 
+              Establish your business presence in Kochi with our premium virtual office services.
               Get a prestigious business address, mail handling, and complete business support.
             </p>
-            <Button 
-              onClick={scrollToPlans}
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
-            >
-              View Plans & Pricing
-            </Button>
+            <a href="#virtual-office-plans">
+              <Button
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
+              >
+                View Plans & Pricing
+              </Button>
+            </a>
           </div>
         </div>
       </section>
@@ -151,16 +167,18 @@ const VirtualOfficeKochi = () => {
               Join hundreds of businesses who trust KommonSpace for their virtual office needs in Kochi
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                onClick={scrollToPlans}
-                size="lg" 
+              <a href="#virtual-office-plans">
+              <Button
+                size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-semibold rounded-full"
               >
                 Choose Your Plan
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
+              </a>
+              <Button
+                onClick={() => navigate("/contact")}
+                variant="outline"
+                size="lg"
                 className="border-primary text-primary hover:bg-primary/10 px-8 py-6 text-lg font-semibold rounded-full"
               >
                 Contact Us

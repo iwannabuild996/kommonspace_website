@@ -5,42 +5,29 @@ import { Check, FileText, Building, Clock, Shield, Users, Calculator, Phone, Cre
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 const GSTRegistrationVirtualOffice = () => {
-  useEffect(() => {
-    // SEO Meta Tags
-    document.title = "GST Registration with Virtual Office Address in Kochi | Complete Guide 2024";
-    
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Complete guide to GST registration using virtual office address in Kochi. GSTIN application, documentation, compliance, and expert assistance for business tax registration in Kerala.');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = 'Complete guide to GST registration using virtual office address in Kochi. GSTIN application, documentation, compliance, and expert assistance for business tax registration in Kerala.';
-      document.head.appendChild(meta);
-    }
 
-    // Keywords
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', 'GST registration Kochi, virtual office GST registration, GSTIN Kerala, GST registration virtual address, business tax registration Kochi, GST compliance Kerala');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'keywords';
-      meta.content = 'GST registration Kochi, virtual office GST registration, GSTIN Kerala, GST registration virtual address, business tax registration Kochi, GST compliance Kerala';
-      document.head.appendChild(meta);
-    }
-  }, []);
-
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('contact');
-    plansSection?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>GST Registration with Virtual Office Address in Kochi | Complete Guide 2024</title>
+        <meta
+          name="description"
+          content="Complete guide to GST registration using virtual office address in Kochi. GSTIN application, documentation, compliance, and expert assistance for business tax registration in Kerala."
+        />
+        <link rel="canonical" href={`${window.location.origin}/gst-registration-virtual-office`} />
+      
+        <meta property="og:title" content="GST Registration with Virtual Office Address in Kochi | Complete Guide 2024" />
+        <meta property="og:description" content="Complete guide to GST registration using virtual office address in Kochi. GSTIN application, documentation, compliance, and expert assistance for business tax registration in Kerala." />
+
+        <meta property="og:url" content={`${window.location.origin}/gst-registration-virtual-office`} />
+
+        <meta name="twitter:title" content="GST Registration with Virtual Office Address in Kochi | Complete Guide 2024" />
+        <meta name="twitter:description" content="Complete guide to GST registration using virtual office address in Kochi. GSTIN application, documentation, compliance, and expert assistance for business tax registration in Kerala." />
+      </Helmet>
       <Navbar />
       
       {/* Hero Section */}
@@ -55,7 +42,12 @@ const GSTRegistrationVirtualOffice = () => {
               process with expert guidance and complete documentation support.
             </p>
             <Button 
-              onClick={scrollToPlans}
+              onClick={() =>
+                window.open(
+                  `https://wa.me/919633611224?`,
+                  "_blank"
+                )
+              }
               size="lg" 
               className="border-2 border-primary bg-primary hover:bg-transparent text-white hover:text-primary px-8 py-6 text-lg font-semibold rounded-full"
             >
@@ -502,7 +494,12 @@ const GSTRegistrationVirtualOffice = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                onClick={scrollToPlans}
+                onClick={() =>
+                  window.open(
+                    `https://wa.me/919633611224?`,
+                    "_blank"
+                  )
+                }
                 size="lg" 
                 className="bg-white text-primary hover:bg-gray-100 px-8 py-6 text-md font-semibold rounded-full"
               >

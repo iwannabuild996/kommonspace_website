@@ -2,6 +2,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CallToActionBanner from "@/components/CallToActionBanner";
 import { Building2, Users2, ShieldCheck, Cog, MapPin, Headphones, type LucideIcon } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const Feature = ({ icon: Icon, title, desc }: { icon: LucideIcon; title: string; desc: string }) => (
   <div className="p-6 bg-white rounded-lg border border-gray-200">
@@ -14,8 +17,25 @@ const Feature = ({ icon: Icon, title, desc }: { icon: LucideIcon; title: string;
 );
 
 const ManagedOffice = () => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Managed Office in Kochi | Private, Fully Managed Workspaces | KommonSpace</title>
+        <meta
+          name="description"
+          content="Flexible managed office solutions in Kochi (3–50 seats). Private branded spaces, IT-ready, security, onsite support, and prime locations."
+        />
+        <link rel="canonical" href={`${window.location.origin}/managed-office`} />
+      
+        <meta property="og:title" content="Managed Office in Kochi | Private, Fully Managed Workspaces | KommonSpace" />
+        <meta property="og:description" content="Flexible managed office solutions in Kochi (3–50 seats). Private branded spaces, IT-ready, security, onsite support, and prime locations." />
+
+        <meta property="og:url" content={`${window.location.origin}/managed-office`} />
+
+        <meta name="twitter:title" content="Managed Office in Kochi | Private, Fully Managed Workspaces | KommonSpace" />
+        <meta name="twitter:description" content="Flexible managed office solutions in Kochi (3–50 seats). Private branded spaces, IT-ready, security, onsite support, and prime locations." />
+      </Helmet>
       <Navbar />
 
       {/* Hero */}
@@ -77,9 +97,9 @@ const ManagedOffice = () => {
           <h3 className="text-xl font-semibold text-primary">Looking for a custom managed office?</h3>
           <p className="text-gray-600 mt-2">Tell us your team size, location preference, and move-in date. We’ll share options fast.</p>
           <div className="mt-4">
-            <a href="/contact" className="inline-block bg-tertiary text-black font-semibold px-5 py-2 rounded-full border-2 border-tertiary hover:bg-transparent">
+            <Button onClick={()=>navigate("/contact")} className="inline-block bg-tertiary text-black font-semibold px-5 py-2 rounded-full border-2 border-tertiary hover:bg-transparent">
               Contact Us
-            </a>
+            </Button>
           </div>
         </div>
       </section>
