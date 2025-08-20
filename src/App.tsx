@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,6 +11,9 @@ import CompanyRegistrationVirtualOffice from "./pages/CompanyRegistrationVirtual
 import GSTRegistrationVirtualOffice from "./pages/GSTRegistrationVirtualOffice";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import Testimonials from "./pages/Testimonials";
+import Contact from "./pages/Contact";
+import ManagedOffice from "./pages/ManagedOffice";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -31,6 +33,9 @@ const App = () => (
           <Route path="/virtual-office-for-startups-kochi" element={<VirtualOfficeStartups />} />
           <Route path="/company-registration-virtual-office-kochi" element={<CompanyRegistrationVirtualOffice />} />
           <Route path="/gst-registration-virtual-office-kochi" element={<GSTRegistrationVirtualOffice />} />
+          <Route path="/managed-office" element={<ManagedOffice />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -37,91 +37,83 @@ const Footer = () => {
       </div>
 
       {/* Main Footer */}
-      <div className="py-12 bg-primary/10">
+      <div className="py-12 bg-[#111827]">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid md:grid-cols-4 gap-8">
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="flex items-center mb-4">
-                <Link to="/">
+                <Link to="/" className="bg-white rounded-md p-2">
                   <img src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" alt="KommonSpace Logo" className="h-12 mr-4" />
                 </Link>
               </div>
-              <p className="text-gray-500 mb-6 leading-relaxed max-w-lg">
+              <p className="text-gray-200 mb-6 leading-relaxed max-w-lg">
                 Empowering businesses with professional virtual office solutions and flexible coworking spaces. 
                 Your success is our mission.
               </p>
-              <Button onClick={scrollToPlans} className="bg-tertiary font-semibold rounded-full border-2 border-tertiary text-black hover:bg-transparent ">
+              <Button onClick={() =>
+                window.open(
+                  `https://wa.me/919633611224?text=Hello%20KommonSpace`,
+                  "_blank"
+                )
+              } className="bg-tertiary font-semibold rounded-full border-2 border-tertiary text-black hover:bg-transparent hover:text-tertiary ">
                 Start Your Journey
               </Button>
             </div>
 
             {/* Contact Info */}
             <div>
-              <h4 className="text-lg font-semibold mb-4 text-primary">Contact Info</h4>
+              <h4 className="text-lg font-semibold mb-4 text-tertiary">Contact Info</h4>
               <div className="space-y-3">
                 <div className="flex items-center">
-                  <MapPin className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                  <span className="text-gray-500">Loomian Developers Pvt Ltd,
+                  <MapPin className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                  <span className="text-gray-200">Loomian Developers Pvt Ltd,
 10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</span>
                 </div>
                 <div className="flex items-center">
-                  <Phone className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                  <span className="text-gray-500">+919633611224</span>
+                  <Phone className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                  <span className="text-gray-200">+919633611224</span>
                 </div>
                 <div className="flex items-center">
-                  <Mail className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                  <span className="text-gray-500">hello@kommonspace.com</span>
+                  <Mail className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                  <span className="text-gray-200">hello@kommonspace.com</span>
                 </div>
                 <div className="flex items-center">
-                  <Clock className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                  <span className="text-gray-500">Mon-Fri: 9AM-6PM</span>
+                  <Clock className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                  <span className="text-gray-200">Mon-Fri: 9AM-6PM</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h4 className="text-lg font-semibold mb-4 text-primary">Quick Links</h4>
+              <h4 className="text-lg font-semibold mb-4 text-tertiary">Quick Links</h4>
               <div className="space-y-2">
-                <button onClick={scrollToPlans} className="block text-gray-800 hover:text-primary transition-colors text-left">
-                  Virtual Office Plans
-                </button>
-                <Link to="/virtual-office-kochi" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
                   Virtual Office Kochi
                 </Link>
-                <Link to="/virtual-office-kakkanad" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/virtual-office-kakkanad" className="block text-gray-200 hover:text-primary transition-colors">
                   Virtual Office Kakkanad
                 </Link>
-                <Link to="/virtual-office-for-startups-kochi" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/virtual-office-for-startups-kochi" className="block text-gray-200 hover:text-primary transition-colors">
                   For Startups
                 </Link>
-                <Link to="/company-registration-virtual-office-kochi" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/company-registration-virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
                   Company Registration
                 </Link>
-                <Link to="/gst-registration-virtual-office-kochi" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/gst-registration-virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
                   GST Registration
                 </Link>
-                <button onClick={() => {
-                const section = document.getElementById('coworking-teaser');
-                section?.scrollIntoView({
-                  behavior: 'smooth'
-                });
-              }} className="block text-gray-800 hover:text-primary transition-colors text-left">
-                  Coworking Space
-                </button>
-                <button onClick={() => {
-                const section = document.getElementById('testimonials');
-                section?.scrollIntoView({
-                  behavior: 'smooth'
-                });
-              }} className="block text-gray-800 hover:text-primary transition-colors text-left">
+                <Link to="/managed-office" className="block text-gray-200 hover:text-primary transition-colors">
+                  Managed Office
+                </Link>
+                <Link to="/testimonials" className="block text-gray-200 hover:text-primary transition-colors">
                   Testimonials
-                </button> 
-                <Link to="/privacy-policy" className="block text-gray-800 hover:text-primary transition-colors">
+                </Link>
+                <Link to="/privacy-policy" className="block text-gray-200 hover:text-primary transition-colors">
                   Privacy Policy
                 </Link>
-                <Link to="/terms-of-service" className="block text-gray-800 hover:text-primary transition-colors">
+                <Link to="/terms-of-service" className="block text-gray-200 hover:text-primary transition-colors">
                   Terms of Service
                 </Link>
               </div>
@@ -132,7 +124,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-300 py-6 bg-primary/10">
+      <div className="border-t border-gray-300 py-6 bg-[#111827]">
         <div className="container mx-auto px-4">
           <div className="text-center text-gray-400">
             <p>&copy; 2024 KommonSpace. All rights reserved. | Designed for modern businesses.</p>
