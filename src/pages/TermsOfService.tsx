@@ -1,9 +1,25 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Helmet } from "react-helmet-async";
 
 const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Terms of Service | KommonSpace</title>
+        <meta
+          name="description"
+          content="Read our Terms of Service to understand our terms and conditions for using our virtual office services."
+        />
+        <link rel="canonical" href={`${window.location.origin}/terms-of-service`} />
+        <meta property="og:title" content="Terms of Service | KommonSpace" />
+        <meta property="og:description" content="Read our Terms of Service to understand our terms and conditions for using our virtual office services." />
+
+        <meta property="og:url" content={`${window.location.origin}/terms-of-service`} />
+
+        <meta name="twitter:title" content="Terms of Service | KommonSpace" />
+        <meta name="twitter:description" content="Read our Terms of Service to understand our terms and conditions for using our virtual office services." />
+      </Helmet>
       <Navbar />
       
       <div className="container mx-auto px-4 py-16">

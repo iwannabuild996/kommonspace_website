@@ -116,6 +116,12 @@ const Footer = () => {
                 <Link to="/terms-of-service" className="block text-gray-200 hover:text-primary transition-colors">
                   Terms of Service
                 </Link>
+                <Link to="/refund-policy" className="block text-gray-200 hover:text-primary transition-colors">
+                  Refund Policy
+                </Link>
+                <Link to="/shipping-policy" className="block text-gray-200 hover:text-primary transition-colors">
+                  Shipping Policy
+                </Link>
               </div>
             </div>
           </div>
