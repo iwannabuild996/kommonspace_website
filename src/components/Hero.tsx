@@ -1,66 +1,212 @@
 import { Button } from "@/components/ui/button";
-import { Building2, Mails, MapPin, MapPinned, Shield } from "lucide-react";
+import { MapPin, Mails, Shield } from "lucide-react";
+import { motion } from "framer-motion";
+import heroImg from '@/assets/hero.webp'
+
+const MiniFeature = ({ icon: Icon, title }: { icon: React.ElementType; title: string }) => (
+  <motion.div
+    whileHover={{ y: -4 }}
+    whileTap={{ scale: 0.97 }}
+    className=" relative "
+  >
+    <div className="relative z-10 h-full p-4 bg-white/50 rounded-xl border border-gray-100 hover:border-primary/30 transition-all duration-300 group-hover:shadow-lg overflow-hidden">
+      <div className="flex items-center space-x-3">
+        <motion.div
+          className="p-2.5 rounded-xl bg-primary/20 text-primary flex-shrink-0"
+          whileHover={{ rotate: 5, scale: 1.05 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+        >
+          <Icon className="w-5 h-5" />
+        </motion.div>
+        <div className="space-y-1">
+          <h3 className="text-sm font-semibold text-gray-800 group-hover:text-gray-900 transition-colors">
+            {title}
+          </h3>
+        </div>
+      </div>
+    </div>
+  </motion.div>
+);
+
 const Hero = () => {
   const scrollToPlans = () => {
-    const plansSection = document.getElementById('virtual-office-plans');
-    plansSection?.scrollIntoView({
-      behavior: 'smooth'
-    });
+    const plansSection = document.getElementById("virtual-office-plans");
+    plansSection?.scrollIntoView({ behavior: "smooth" });
   };
-  return <section className="relative bg-gradient-to-br from-primary/5 via-primary/5 to-primary/20 pt-16 pb-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 justify-between mb-16">
-            <div className="text-left my-auto">
-              <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-3">
-                <span className="text-primary relative leading-tight md:leading-snug">
-                  The Smarter Office
-                </span>
-                {" "} for Modern {" "}
-                <span className="text-tertiary"> Businesses.</span>
-              </h1>
-              <p className="text-xl md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">Get your company professionally represented with a premium coworking address.</p>
-              <Button onClick={scrollToPlans} size="lg" className="bg-primary hover:bg-primary-foreground hover:text-primary text-primary-foreground px-8 py-6 text-md font-semibold rounded-full shadow-sm border-2 border-primary">Explore Office Plans</Button>
-            </div>
-            
-            <div className="relative hidden lg:block">
-              <div className="rounded-2xl overflow-hidden shadow-2xl">
-                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern office building representing professional business address" className="w-full h-[400px] object-cover" />
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
-                <div className="flex items-center space-x-2">
-                  <Building2 className="w-6 h-6 text-primary" />
-                  <span className="text-sm font-semibold text-foreground">Professional Address</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
-            <div className="text-center p-6 border border-primary/50 rounded-2xl  transition-all duration-300 transform ">
-              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">Professional Address</h3>
-              <p className="text-muted-foreground">Establish credibility with a prestigious business address for all your documentation.</p>
-            </div>
+  return (
+    <section className="relative overflow-hidden bg-transparent">
+      {/* Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
 
-            <div className="text-center p-6 border border-primary/50 rounded-2xl transition-all duration-300 transform ">
-              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mails className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">Mail Handling</h3>
-              <p className="text-muted-foreground">Never miss important mail with our professional mail collection and forwarding service.</p>
-            </div>
+        {/* Animated grid with Framer Motion */}
+        <motion.svg
+          className="absolute inset-0 w-full h-full text-primary/30"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            {/* Animate the grid itself instead of moving rect */}
+            <motion.pattern
+              id="grid"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+              animate={{ patternTransform: ["translate(0,0)", "translate(60,60)"] }}
+              transition={{
+                duration: 40,
+                ease: "linear",
+                repeat: Infinity,
+              }}
+            >
+              <path
+                d="M 60 0 L 0 0 0 60"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.5"
+              />
+            </motion.pattern>
 
-            <div className="text-center p-6 border border-primary/50 rounded-2xl transition-all duration-300 transform ">
-              <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-primary" />
+            <radialGradient id="fade" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stopColor="white" stopOpacity="1" />
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+            </radialGradient>
+
+            <mask id="fade-mask" maskUnits="userSpaceOnUse">
+              <rect width="100%" height="100%" fill="url(#fade)" />
+            </mask>
+          </defs>
+
+          {/* Fixed rect covering whole area */}
+          <rect
+            width="100%"
+            height="100%"
+            fill="url(#grid)"
+            mask="url(#fade-mask)"
+          />
+        </motion.svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-28 relative">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative z-10"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="inline-flex items-center px-4 py-2 rounded-full bg-primary/5 text-primary text-sm font-medium mb-4 border border-primary/10 hover:border-primary/20 transition-colors"
+            >
+              <motion.span
+                className="w-2 h-2 rounded-full bg-primary mr-2"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.8, 1, 0.8]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+              <span className="relative text-xs">
+                Redefining Modern Workspaces
+                <span className="absolute  left-0 w-full h-0.5 bg-primary/20 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight"
+            >
+              The{" "}
+              <span className="relative">
+                <span className="relative z-10 text-primary">Smarter Office</span>
+              </span>{" "}
+              for Modern Businesses
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="text-lg text-gray-500 mb-4 max-w-xl leading-relaxed"
+            >
+              Get your company professionally represented with a premium coworking address, complete with mail handling
+              and full business support.
+            </motion.p>
+
+            {/* CTA with Mini Feature Cards */}
+            <div className="flex flex-col gap-8">
+
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="group">
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="relative overflow-hidden rounded-lg w-full sm:w-auto"
+                >
+                  <Button
+                    onClick={scrollToPlans}
+                    size="lg"
+                    className="relative z-10 bg-primary hover:bg-primary/90 rounded-full text-white px-8 py-5 text-md font-semibold"
+                  >
+                    <span className="relative z-10 flex items-center">
+                      Explore Office Plans
+                      <motion.span
+                        className="ml-2"
+                        initial={{ x: 0 }}
+                        whileHover={{ x: 3 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                      >
+                        →
+                      </motion.span>
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-tertiary opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"></div>
+                    <div className="absolute inset-0 bg-white/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"></div>
+                  </Button>
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary to-tertiary opacity-0 group-hover:opacity-100 blur-xl -z-10 transition-all duration-500"></div>
+                </motion.div>
+              </motion.div>
+
+              {/* Feature Highlights */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <MiniFeature icon={MapPin} title="Prestigious Address" />
+                <MiniFeature icon={Mails} title="Mail Handling" />
+                <MiniFeature icon={Shield} title="Business Support" />
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">Business Support</h3>
-              <p className="text-muted-foreground">Complete assistance with registrations, GST, and bank account setup for your business.</p>
             </div>
-          </div>
+          </motion.div>
+
+          {/* Right Image */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative hidden lg:block"
+          >
+            <div className="relative rounded-3xl overflow-hidden transform ">
+              <img
+                src={heroImg}
+                alt="Modern office building"
+                className="w-full h-[400px] object-cover"
+                loading="eager"
+              />
+            </div>
+          </motion.div>
         </div>
-    </section>;
+      </div>
+    </section>
+  );
 };
+
 export default Hero;

@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import WorkspaceGallery from "@/components/WorkspaceGallery";
 import VirtualOfficePlans from "@/components/VirtualOfficePlans";
 import CoworkingTeaser from "@/components/CoworkingTeaser";
 import CallToActionBanner from "@/components/CallToActionBanner";
@@ -27,11 +28,14 @@ const Index = () => {
         <meta name="twitter:description" content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹499/month include business address, mail handling, GST & company registration. Coworking spaces also available." />
       </Helmet>
       <Navbar />
-      <Hero />
-      <VirtualOfficePlans />
-      <CoworkingTeaser />
-      <CallToActionBanner />
-      <Footer />
+      <main>
+        <Hero />
+        <WorkspaceGallery />
+        <VirtualOfficePlans />
+        <CoworkingTeaser />
+        <CallToActionBanner />
+        <Footer />
+      </main>
     </div>
   );
 };
