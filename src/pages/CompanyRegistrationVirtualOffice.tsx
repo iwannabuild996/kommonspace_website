@@ -1,7 +1,9 @@
 
+import * as React from 'react';
+import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Building, Clock, Shield, Users, Phone } from "lucide-react";
+import { FileText, Building, Clock, Shield, Users, Phone, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
@@ -24,28 +26,167 @@ const CompanyRegistrationVirtualOffice = () => {
       </Helmet>
       <Navbar />
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary/5 via-white to-primary/20 pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight md:leading-normal">
-              How to Register a Company with <span className="text-primary">Virtual Office in Kochi</span>
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Complete step-by-step guide to register your company using a virtual office address in Kochi. 
-              Legal, compliant, and hassle-free business registration process.
-            </p>
-            <Button 
-              onClick={() =>
-                window.open(
-                  `https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi`,
-                  "_blank"
-                )
-              }
-              size="lg" 
-              className="border-2 border-tertiary bg-tertiary hover:bg-transparent text-black px-8 py-6 text-lg font-semibold rounded-full"
+      <section className="relative overflow-hidden bg-transparent">
+        {/* Background */}
+        <div className="absolute inset-0 overflow-hidden">
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+
+        {/* Animated grid with Framer Motion */}
+        <motion.svg
+          className="absolute inset-0 w-full h-full text-primary/30"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            {/* Animate the grid itself instead of moving rect */}
+            <motion.pattern
+              id="grid"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+              animate={{ patternTransform: ["translate(0,0)", "translate(60,60)"] }}
+              transition={{
+                duration: 40,
+                ease: "linear",
+                repeat: Infinity,
+              }}
             >
-              Start Registration Process
-            </Button>
+              <path
+                d="M 60 0 L 0 0 0 60"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.5"
+              />
+            </motion.pattern>
+
+            <radialGradient id="fade" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stopColor="white" stopOpacity="1" />
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+            </radialGradient>
+
+            <mask id="fade-mask" maskUnits="userSpaceOnUse">
+              <rect width="100%" height="100%" fill="url(#fade)" />
+            </mask>
+          </defs>
+
+          {/* Fixed rect covering whole area */}
+          <rect
+            width="100%"
+            height="100%"
+            fill="url(#grid)"
+            mask="url(#fade-mask)"
+          />
+        </motion.svg>
+      </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-28 relative">
+          <div className="max-w-5xl mx-auto text-center">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
+            >
+              <Building className="w-4 h-4" />
+              <span>Business Setup</span>
+            </motion.div>
+            
+            <motion.h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              Register Your Company with <span className="bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">Virtual Office</span>
+            </motion.h1>
+            
+            <motion.p 
+              className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Complete step-by-step guide to register your company using our premium virtual office address in Kochi. 
+              Legal, compliant, and hassle-free business registration process.
+            </motion.p>
+            
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <Button 
+                onClick={() => window.open('https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi', '_blank')}
+                className="px-8 py-6 text-base font-semibold border-2 rounded-full border-primary bg-primary hover:bg-transparent text-white hover:text-primary shadow-lg hover:shadow-primary/30 transition-all duration-300"
+              >
+                Start Registration Process
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="px-8 py-6 text-base font-semibold rounded-full border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
+              >
+                <Phone className="mr-2 h-4 w-4" />
+                +91 96336 11224
+              </Button>
+            </motion.div>
+            
+            <motion.div 
+              className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              {[
+                { 
+                  icon: <FileText className="w-6 h-6 text-primary" />, 
+                  text: 'Complete Documentation',
+                  bg: 'bg-white/40',
+                  border: 'border-gray-200',
+                  iconBg: 'bg-tertiary/20',
+                  iconColor: 'text-primary'
+                },
+                { 
+                  icon: <Clock className="w-6 h-6 text-primary" />, 
+                  text: '7-10 Days Process',
+                  bg: 'bg-white/40',
+                  border: 'border-gray-200',
+                  iconBg: 'bg-tertiary/20',
+                  iconColor: 'text-primary'
+                },
+                { 
+                  icon: <Shield className="w-6 h-6 text-primary" />, 
+                  text: '100% Compliance',
+                  bg: 'bg-white/40',
+                  border: 'border-gray-200',
+                  iconBg: 'bg-tertiary/20',
+                  iconColor: 'text-primary'
+                },
+                { 
+                  icon: <Users className="w-6 h-6 text-primary" />, 
+                  text: 'Dedicated Support',
+                  bg: 'bg-white/40',
+                  border: 'border-gray-200',
+                  iconBg: 'bg-tertiary/20',
+                  iconColor: 'text-primary'
+                }
+              ].map((item, i) => (
+                <motion.div 
+                  key={i} 
+                  className={`p-4 rounded-xl ${item.bg} ${item.border} border backdrop-blur-sm hover:shadow-md transition-all`}
+                  whileHover={{ y: -4 }}
+                >
+                  <div className={`w-10 h-10 ${item.iconBg} ${item.iconColor} rounded-lg flex items-center justify-center mb-3 mx-auto`}>
+                    {React.cloneElement(item.icon, { className: 'w-5 h-5' })}
+                  </div>
+                  <span className="text-sm font-medium text-gray-800">{item.text}</span>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>

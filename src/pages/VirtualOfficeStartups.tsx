@@ -231,7 +231,7 @@ const VirtualOfficeStartups = () => {
       </section>
 
       {/* Startup-Specific Benefits */}
-      <section className="relative py-24 overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <section className="relative py-24 overflow-hidden bg-gradient-to-b from-primary/20 to-muted/5">
         {/* Background elements */}
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
@@ -473,7 +473,10 @@ const VirtualOfficeStartups = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-primary/5 to-primary/10">
+      <section className="relative py-24 bg-gradient-to-br from-primary/80 to-primary/80">
+      <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTkgMUgxdjU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')]"></div>
+        </div>
         <div className="container mx-auto px-4 text-center">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -482,10 +485,10 @@ const VirtualOfficeStartups = () => {
             transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Ready to Launch Your Startup in Kochi?
             </h2>
-            <p className="text-xl text-muted-foreground mb-8">
+            <p className="text-xl text-muted-foreground mb-8 text-white">
               Join the growing community of successful startups who started their journey with KommonSpace.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -496,7 +499,7 @@ const VirtualOfficeStartups = () => {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="bg-transparent border-2 border-foreground/20 hover:bg-foreground/5 px-8 py-6 text-md font-semibold rounded-full"
+                className="bg-white/20 text-white border-2 border-white/20 hover:bg-white/5 px-8 py-6 text-md font-semibold rounded-full"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 Email Us Today

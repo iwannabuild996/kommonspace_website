@@ -1,142 +1,161 @@
-import { Button } from "@/components/ui/button";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
+
 const Footer = () => {
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('virtual-office-plans');
-    plansSection?.scrollIntoView({
-      behavior: 'smooth'
-    });
-  };
-  return <footer id="contact" className="bg-white text-primary">
-      {/* FAQ Section */}
-      <div className="bg-white py-12">
-        <div className="container mx-auto max-w-7xl px-4">
-          <div className="max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-primary">Frequently Asked Questions</h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-primary/10 p-6 rounded-lg">
-                <h4 className="font-semibold mb-3 text-primary">Can I use the virtual office address for company registration?</h4>
-                <p className="text-gray-600">Yes, our virtual office address is fully compliant for company registration, GST registration, and bank account opening.</p>
-              </div>
-              <div className="bg-primary/10 p-6 rounded-lg">
-                <h4 className="font-semibold mb-3 text-primary">How quickly can I get started?</h4>
-                <p className="text-gray-600">You can start using your virtual office address immediately after signing up. We'll have everything set up within 24 hours.</p>
-              </div>
-              <div className="bg-primary/10 p-6 rounded-lg">
-                <h4 className="font-semibold mb-3 text-primary">What happens to my mail?</h4>
-                <p className="text-gray-600">We collect all your mail and packages, notify you instantly, and you can either pick them up or have them forwarded to your preferred address.</p>
-              </div>
-              <div className="bg-primary/10 p-6 rounded-lg">
-                <h4 className="font-semibold mb-3 text-primary">Is there a contract period?</h4>
-                <p className="text-gray-600">Our virtual office plans are flexible with monthly billing. You can upgrade, downgrade, or cancel anytime with 30 days notice.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  const currentYear = new Date().getFullYear();
+  
+  const quickLinks = [
+    { name: 'Virtual Office Kochi', path: '/virtual-office-kochi' },
+    { name: 'Virtual Office Kakkanad', path: '/virtual-office-kakkanad' },
+    { name: 'For Startups', path: '/virtual-office-for-startups-kochi' },
+    { name: 'Company Registration', path: '/company-registration-virtual-office-kochi' },
+    { name: 'GST Registration', path: '/gst-registration-virtual-office-kochi' },
+    { name: 'Managed Office', path: '/managed-office' },
+  ];
 
+  const companyLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'Testimonials', path: '/testimonials' },
+    { name: 'Contact', path: '/contact' },
+  ];
+
+  const legalLinks = [
+    { name: 'Privacy Policy', path: '/privacy-policy' },
+    { name: 'Terms of Service', path: '/terms-of-service' },
+    { name: 'Refund Policy', path: '/refund-policy' },
+    { name: 'Shipping Policy', path: '/shipping-policy' },
+  ];
+
+  const socialLinks = [
+    { icon: Instagram, url: 'https://instagram.com/kommonspace', label: 'Instagram' },
+    { icon: Linkedin, url: 'https://linkedin.com/company/kommonspace', label: 'LinkedIn' },
+  ];
+
+  return (
+    <footer className="bg-gray-900 text-white">
       {/* Main Footer */}
-      <div className="py-12 bg-[#111827]">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid md:grid-cols-4 gap-8">
-            {/* Company Info */}
-            <div className="md:col-span-2">
-              <div className="flex items-center mb-4">
-                <Link to="/" className="bg-white rounded-md p-2">
-                  <img src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" alt="KommonSpace Logo" className="h-12 mr-4" />
-                </Link>
-              </div>
-              <p className="text-gray-200 mb-6 leading-relaxed max-w-lg">
-                Empowering businesses with professional virtual office solutions and flexible coworking spaces. 
-                Your success is our mission.
-              </p>
-              <Button onClick={() =>
-                window.open(
-                  `https://wa.me/919633611224?text=Hello%20KommonSpace`,
-                  "_blank"
-                )
-              } className="bg-tertiary font-semibold rounded-full border-2 border-tertiary text-black hover:bg-transparent hover:text-tertiary ">
-                Start Your Journey
-              </Button>
+      <div className="py-16 px-4">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
+          {/* Company Info - Takes up 6 columns on md+ screens */}
+          <div className="md:col-span-6 lg:col-span-5">
+            <div className="flex items-center mb-6">
+              <Link to="/" className="bg-white rounded-md p-2">
+                <img 
+                  src="/lovable-uploads/3c4001c2-6d41-4f8e-9912-0c9008f9b116.png" 
+                  alt="KommonSpace Logo" 
+                  className="h-10" 
+                />
+              </Link>
             </div>
-
-            {/* Contact Info */}
-            <div>
-              <h4 className="text-lg font-semibold mb-4 text-tertiary">Contact Info</h4>
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <MapPin className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
-                  <span className="text-gray-200">Loomian Developers Pvt Ltd,
-10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</span>
-                </div>
-                <div className="flex items-center">
-                  <Phone className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
-                  <span className="text-gray-200">+919633611224</span>
-                </div>
-                <div className="flex items-center">
-                  <Mail className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
-                  <span className="text-gray-200">hello@kommonspace.com</span>
-                </div>
-                <div className="flex items-center">
-                  <Clock className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
-                  <span className="text-gray-200">Mon-Fri: 9AM-6PM</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h4 className="text-lg font-semibold mb-4 text-tertiary">Quick Links</h4>
-              <div className="space-y-2">
-                <Link to="/virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
-                  Virtual Office Kochi
-                </Link>
-                <Link to="/virtual-office-kakkanad" className="block text-gray-200 hover:text-primary transition-colors">
-                  Virtual Office Kakkanad
-                </Link>
-                <Link to="/virtual-office-for-startups-kochi" className="block text-gray-200 hover:text-primary transition-colors">
-                  For Startups
-                </Link>
-                <Link to="/company-registration-virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
-                  Company Registration
-                </Link>
-                <Link to="/gst-registration-virtual-office-kochi" className="block text-gray-200 hover:text-primary transition-colors">
-                  GST Registration
-                </Link>
-                <Link to="/managed-office" className="block text-gray-200 hover:text-primary transition-colors">
-                  Managed Office
-                </Link>
-                <Link to="/testimonials" className="block text-gray-200 hover:text-primary transition-colors">
-                  Testimonials
-                </Link>
-                <Link to="/privacy-policy" className="block text-gray-200 hover:text-primary transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link to="/terms-of-service" className="block text-gray-200 hover:text-primary transition-colors">
-                  Terms of Service
-                </Link>
-                <Link to="/refund-policy" className="block text-gray-200 hover:text-primary transition-colors">
-                  Refund Policy
-                </Link>
-                <Link to="/shipping-policy" className="block text-gray-200 hover:text-primary transition-colors">
-                  Shipping Policy
-                </Link>
-              </div>
+            <p className="text-gray-300 mb-6 leading-relaxed max-w-sm">
+              Empowering businesses with professional virtual office solutions and flexible coworking spaces in Kochi. 
+              Your success is our mission.
+            </p>
+            <div className="flex space-x-4 mb-8">
+              {socialLinks.map((social, index) => (
+                <a 
+                  key={index}
+                  href={social.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                  aria-label={social.label}
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
+
+          {/* Quick Links - Takes up 3 columns on md+ screens */}
+          <div className="md:col-span-3 lg:col-span-2">
+            <h4 className="text-lg font-semibold text-white mb-6">Quick Links</h4>
+            <ul className="space-y-3">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <Link 
+                    to={link.path} 
+                    className="text-gray-400 text-sm hover:text-white transition-colors flex items-center group"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company - Takes up 3 columns on md+ screens */}
+          <div className="md:col-span-3 lg:col-span-2">
+            <h4 className="text-lg font-semibold text-white mb-6">Company</h4>
+            <ul className="space-y-3">
+              {companyLinks.map((link, index) => (
+                <li key={index}>
+                  <Link 
+                    to={link.path} 
+                    className="text-gray-400 text-sm hover:text-white transition-colors flex items-center group"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Info - Takes up 6 columns on md+ screens */}
+          <div className="md:col-span-6 lg:col-span-3">
+            <h4 className="text-lg font-semibold text-white mb-6">Contact Us</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start">
+                <MapPin className="w-5 h-5 text-tertiary mt-0.5 mr-3 flex-shrink-0" />
+                <span className="text-gray-400 text-sm">
+                  Loomian Developers Pvt Ltd,<br />
+                  10/1744, 1st Floor,<br />
+                  Sowbhagya building, Athani,<br />
+                  Kakkanad, Kochi - 682030
+                </span>
+              </li>
+              <li className="flex items-center">
+                <Phone className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                <a href="tel:+919633611224" className="text-gray-400 text-sm hover:text-white transition-colors">
+                  +91 96336 11224
+                </a>
+              </li>
+              <li className="flex items-center">
+                <Mail className="w-5 h-5 text-tertiary mr-3 flex-shrink-0" />
+                <a href="mailto:hello@kommonspace.com" className="text-gray-400 text-sm hover:text-white transition-colors">
+                  hello@kommonspace.com
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-300 py-6 bg-[#111827]">
-        <div className="container mx-auto px-4">
-          <div className="text-center text-gray-400">
-            <p>&copy; 2024 KommonSpace. All rights reserved. | Designed for modern businesses.</p>
+      <div className="border-t border-gray-800 py-6">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <p className="text-gray-500 text-sm">
+              &copy; {currentYear} KommonSpace. All rights reserved.
+            </p>
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              {legalLinks.map((link, index) => (
+                <Link 
+                  key={index}
+                  to={link.path} 
+                  className="text-sm text-gray-500 hover:text-white transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;

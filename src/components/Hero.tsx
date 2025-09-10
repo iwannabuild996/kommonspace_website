@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MapPin, Mails, Shield } from "lucide-react";
+import { MapPin, Mails, Shield, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImg from '@/assets/hero.webp'
 
@@ -19,7 +19,7 @@ const MiniFeature = ({ icon: Icon, title }: { icon: React.ElementType; title: st
           <Icon className="w-5 h-5" />
         </motion.div>
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-gray-800 group-hover:text-gray-900 transition-colors">
+          <h3 className="text-sm font-sans font-semibold text-gray-800 group-hover:text-gray-900 transition-colors">
             {title}
           </h3>
         </div>
@@ -35,7 +35,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-transparent">
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-white h-full">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient overlays */}
@@ -147,20 +147,17 @@ const Hero = () => {
             </motion.p>
 
             {/* CTA with Mini Feature Cards */}
-            <div className="flex flex-col gap-8">
-
+            <div className="flex flex-col gap-6 max-w-xl">
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="group">
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                   className="relative overflow-hidden rounded-lg w-full sm:w-auto"
                 >
                   <Button
                     onClick={scrollToPlans}
                     size="lg"
-                    className="relative z-10 bg-primary hover:bg-primary/90 rounded-full text-white px-8 py-5 text-md font-semibold"
+                    className="relative rounded-full "
                   >
-                    <span className="relative z-10 flex items-center">
+                    <span className="relative z-10 flex items-center font-semibold text-lg">
                       Explore Office Plans
                       <motion.span
                         className="ml-2"
@@ -171,19 +168,28 @@ const Hero = () => {
                         →
                       </motion.span>
                     </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-tertiary opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"></div>
-                    <div className="absolute inset-0 bg-white/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"></div>
                   </Button>
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary to-tertiary opacity-0 group-hover:opacity-100 blur-xl -z-10 transition-all duration-500"></div>
                 </motion.div>
               </motion.div>
 
+              <div className="flex flex-col sm:flex-row gap-4 text-sm text-gray-500">
+                <div className="flex items-center">
+                  <div className="flex -space-x-2 mr-3">
+                    {[1, 2, 3].map((i) => (
+                      <img key={i} src="https://randomuser.me/api/portraits/women/43.jpg" className="w-8 h-8 rounded-full bg-white/20 border-2 border-gray-200"></img>
+                    ))}
+                  </div>
+                  <span>Trusted by 500+ businesses</span>
+                </div>
+              </div>
+
               {/* Feature Highlights */}
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3  gap-3">
                 <MiniFeature icon={MapPin} title="Prestigious Address" />
                 <MiniFeature icon={Mails} title="Mail Handling" />
                 <MiniFeature icon={Shield} title="Business Support" />
               </div>
+
             </div>
           </motion.div>
 
@@ -194,14 +200,23 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative hidden lg:block"
           >
-            <div className="relative rounded-3xl overflow-hidden transform ">
+            <motion.div 
+              className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white"
+              initial={{ y: 0 }}
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
               <img
                 src={heroImg}
                 alt="Modern office building"
-                className="w-full h-[400px] object-cover"
+                className="w-full h-[400px] object-cover transform hover:scale-105 transition-transform duration-500"
                 loading="eager"
               />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

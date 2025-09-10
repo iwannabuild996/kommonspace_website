@@ -41,7 +41,7 @@ const Navbar = () => {
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       scrolled 
-        ? 'bg-white/70 backdrop-blur-md' 
+        ? 'bg-white/50 backdrop-blur-md' 
         : 'bg-transparent backdrop-blur-md'
     }`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -103,7 +103,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       <div 
-        className={`lg:hidden bg-white/95 backdrop-blur-sm transition-all duration-300 ease-in-out overflow-hidden ${
+        className={`lg:hidden bg-white/20 backdrop-blur-sm transition-all duration-300 ease-in-out overflow-hidden ${
           isMobileMenuOpen ? 'max-h-96 border-t border-gray-100' : 'max-h-0'
         }`}
       >

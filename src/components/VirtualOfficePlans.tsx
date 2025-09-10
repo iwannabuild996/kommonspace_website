@@ -1,209 +1,248 @@
 
+import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Building, FileText, Users, Award, Crown } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Check, Building, FileText, Users, Award, Crown, ArrowRight, Zap, CheckCircle } from "lucide-react";
 
 type Plan = {
   name: string;
   icon: JSX.Element;
-  badge?: string;
-  priceYear: number; // INR
-  highlightColor: "primary" | "tertiary" | "gray";
-  features: string[];
+  badge?: {
+    text: string;
+    color: string;
+  };
+  priceYear: number;
+  highlightColor: "primary" | "tertiary" | "secondary";
+  features: Array<{
+    text: string;
+    highlight?: boolean;
+  }>;
   notes?: string[];
   whatsappText: string;
+  popular?: boolean;
 };
 
 const formatINR = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 
 const plans: Plan[] = [
   {
-    name: "Essential",
-    icon: <Building className="w-8 h-8 text-gray-600" />,
+    name: "Starter",
+    icon: <Building className="w-5 h-5" />,
     priceYear: 5999,
-    highlightColor: "gray",
+    highlightColor: "secondary",
     features: [
-      "Prime Location Address",
-      "Live Reception Support",
-      "Postage & Courier Handling",
+      { text: "Prime Business Address" },
+      { text: "Mail Handling & Forwarding" },
+      { text: "Live Receptionist" },
+      { text: "Basic Call Answering" },
     ],
-    whatsappText:
-      "Hi, I am interested in the Essential Plan (₹5,999/year) for virtual office services. Please provide more details.",
-  },
-  {
-    name: "Standard",
-    icon: <FileText className="w-8 h-8 text-gray-600" />,
-    priceYear: 8999,
-    highlightColor: "gray",
-    features: [
-      "Everything in Essential",
-      "Company Registration Docs",
-      "Bank Account Support",
-      "Google Listing Assistance",
-    ],
-    notes: ["+ ₹500 Stamp Paper Fee"],
-    whatsappText:
-      "Hi, I am interested in the Standard Plan (₹8,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
+    whatsappText: "Hi, I'm interested in the Starter Plan (₹5,999/year) for virtual office services. Please provide more details.",
   },
   {
     name: "Professional",
-    icon: <Award className="w-8 h-8 text-primary-foreground" />,
-    priceYear: 11999,
-    highlightColor: "primary",
-    badge: "Most Popular",
+    icon: <FileText className="w-5 h-5" />,
+    priceYear: 8999,
+    highlightColor: "secondary",
+    badge: {
+      text: "Popular",
+      color: "bg-blue-100 text-blue-800"
+    },
+    popular: true,
     features: [
-      "Everything in Standard",
-      "GST Registration",
-      "Signage (Name Board)",
+      { text: "Everything in Starter" },
+      { text: "Company Registration Support", highlight: true },
+      { text: "Bank Account Opening" },
+      { text: "GST Registration" },
+      { text: "Google My Business Listing" },
     ],
-    notes: ["+ ₹500 Stamp Paper Fee"],
-    whatsappText:
-      "Hi, I am interested in the Professional Plan (₹11,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
+    notes: ["₹500 Stamp Paper Fee"],
+    whatsappText: "Hi, I'm interested in the Professional Plan (₹8,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
   },
   {
-    name: "Business Plus",
-    icon: <Users className="w-8 h-8 text-tertiary" />,
-    priceYear: 14999,
-    highlightColor: "tertiary",
+    name: "Business",
+    icon: <Award className="w-5 h-5" />,
+    priceYear: 11999,
+    highlightColor: "primary",
+    badge: {
+      text: "Best Value",
+      color: "bg-primary/10 text-primary"
+    },
     features: [
-      "Everything in Professional",
-      "Local Landline Number",
-      "Meeting Room: 2 hrs / month",
+      { text: "Everything in Professional" },
+      { text: "Dedicated Landline Number", highlight: true },
+      { text: "Meeting Room: 2 hrs/month" },
+      { text: "Mail Scanning & Forwarding" },
+      { text: "Business Signage" },
     ],
-    notes: ["+ ₹500 Stamp Paper Fee"],
-    whatsappText:
-      "Hi, I am interested in the Business Plus Plan (₹14,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
+    notes: ["₹500 Stamp Paper Fee"],
+    whatsappText: "Hi, I'm interested in the Business Plan (₹11,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
   },
   {
     name: "Enterprise",
-    icon: <Crown className="w-8 h-8 text-primary-foreground" />,
+    icon: <Users className="w-5 h-5" />,
+    priceYear: 14999,
+    highlightColor: "tertiary",
+    features: [
+      { text: "Everything in Business" },
+      { text: "Meeting Room: 4 hrs/month", highlight: true },
+      { text: "Workstation Access: 40 hrs/month" },
+      { text: "Dedicated Support" },
+      { text: "Priority Booking" },
+    ],
+    notes: ["₹500 Stamp Paper Fee"],
+    whatsappText: "Hi, I'm interested in the Enterprise Plan (₹14,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
+  },
+  {
+    name: "Custom",
+    icon: <Crown className="w-5 h-5" />,
     priceYear: 17999,
     highlightColor: "primary",
-    badge: "Best Value",
+    badge: {
+      text: "Premium",
+      color: "bg-purple-100 text-purple-800"
+    },
     features: [
-      "Everything in Business Plus",
-      "Meeting Room: 4 hrs / month",
-      "Workstation Access: 40 hrs / month",
+      { text: "Everything in Enterprise" },
+      { text: "Custom Office Solutions", highlight: true },
+      { text: "Unlimited Meeting Room Access" },
+      { text: "Dedicated Workspace" },
+      { text: "24/7 Access" },
     ],
-    notes: ["+ ₹500 Stamp Paper Fee"],
-    whatsappText:
-      "Hi, I am interested in the Enterprise Plan (₹17,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
+    notes: ["Custom pricing available", "Contact for details"],
+    whatsappText: "Hi, I'm interested in a Custom Plan for virtual office services. Please provide more details.",
   },
 ];
 
-const FeatureRow = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex items-start gap-3">
-    <Check className="w-4 h-4 text-primary mt-1 flex-shrink-0" />
-    <p className="text-sm text-foreground">{children}</p>
-  </div>
-);
-
 const PlanCard = ({ plan }: { plan: Plan }) => {
   const monthly = Math.round(plan.priceYear / 12);
-
-  const accentBg =
-    plan.highlightColor === "primary"
-      ? "bg-primary"
-      : plan.highlightColor === "tertiary"
-      ? "bg-tertiary/10"
-      : "bg-gray-100";
-
-  const priceColor =
-    plan.highlightColor === "primary"
-      ? "text-primary"
-      : plan.highlightColor === "tertiary"
-      ? "text-tertiary"
-      : "text-gray-700";
-
   const isPrimary = plan.highlightColor === "primary";
+  const isTertiary = plan.highlightColor === "tertiary";
+
+  const getCardStyles = () => {
+    if (isPrimary) return 'border-primary/20 hover:border-primary/40';
+    if (isTertiary) return 'border-tertiary/20 hover:border-tertiary/40';
+    return 'border-gray-200 hover:border-gray-300';
+  };
+
+  const getHeaderStyles = () => {
+    if (isPrimary) return 'bg-primary text-white';
+    if (isTertiary) return 'bg-tertiary text-white';
+    return 'bg-gray-200 text-gray-900';
+  };
 
   return (
-    <Card
-      className={
-        "relative border-2  transition-all duration-300 bg-white hover:shadow-xl h-full flex flex-col" +
-        (isPrimary
-          ? " border-primary hover:border-primary/80 bg-gradient-to-br from-primary/5 to-white"
-          : " border-border hover:border-primary/30")
-      }
+    <motion.div
+      whileHover={{ y: -5, scale: 1.01 }}
+      transition={{ type: 'spring', stiffness: 300 }}
+      className="h-full"
     >
-      {plan.badge && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-          <span className="bg-primary text-primary-foreground px-4 py-1 rounded-full text-xs font-semibold">
-            {plan.badge}
-          </span>
-        </div>
-      )}
+      <div className={`relative h-full flex flex-col rounded-xl border ${getCardStyles()} overflow-hidden transition-all duration-300 ${plan.popular ? 'ring-2 ring-offset-2 ring-primary/30' : ''}`}>
 
-      <CardHeader className={"text-center pb-6 min-h-48 " + (isPrimary ? "pt-8" : "") }>
-        <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${isPrimary ? "bg-primary" : accentBg}`}>
-          {plan.icon}
-        </div>
-        <CardTitle className="text-xl font-bold text-foreground">{plan.name} Plan</CardTitle>
-        <div className={`text-3xl font-bold mt-2 ${priceColor}`}>
-          {formatINR(plan.priceYear)}
-          <span className="text-lg text-muted-foreground">/year</span>
-        </div>
-        <p className="text-xs text-muted-foreground">≈ {formatINR(monthly)}/month</p>
-        {plan.notes && (
-          <div className="mt-2 flex flex-wrap gap-2 justify-center">
-            {plan.notes.map((n, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/20 text-foreground border border-tertiary/40 text-[11px] font-semibold shadow-sm"
-              >
-                {n}
+        <div className={`px-6 py-6 ${getHeaderStyles()} rounded-t-xl`}>
+          <div className="flex items-center justify-between mb-4">
+            <div className={`p-2.5 rounded-lg ${isPrimary ? 'bg-white/20 text-white' : isTertiary ? 'bg-white/50 text-gray-900' : 'bg-gray-100 text-gray-900'} `}>
+              {plan.icon}
+            </div>
+            {plan.badge && (
+              <span className="px-3 py-1 text-xs font-semibold bg-white/20 backdrop-blur-sm rounded-full border border-gray-500">
+                {plan.badge.text}
               </span>
-            ))}
+            )}
           </div>
-        )}
-      </CardHeader>
-
-      <CardContent className="flex flex-col justify-between grow">
-        <div className="space-y-3">
-          {plan.features.map((f, i) => (
-            <FeatureRow key={i}>{f}</FeatureRow>
-          ))}
+          
+          <h3 className={`text-2xl font-bold ${isPrimary ? 'text-white' : isTertiary ? 'text-gray-900' : 'text-gray-900'}`}>
+            {plan.name}
+          </h3>
+          
+          <div className="mt-2 flex flex-col">
+            <div className="flex items-baseline">
+              <span className={`text-3xl font-bold ${isPrimary ? 'text-white' : isTertiary ? 'text-gray-900' : 'text-foreground'}`}>
+                {formatINR(plan.priceYear)}
+              </span>
+              <span className={`ml-2 text-sm font-medium  ${isPrimary ? 'text-white' : isTertiary ? 'text-gray-900' : 'text-foreground'}`}>/year</span>
+            </div>
+            <p className={`text-sm ${isPrimary ? 'text-white' : isTertiary ? 'text-gray-900' : 'text-foreground'}`}>
+              ≈ {formatINR(monthly)}/month
+            </p>
+            {plan.notes?.includes('Stamp Paper Fee') && (
+              <span className="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                + {plan.notes.find(n => n.includes('Stamp Paper Fee'))}
+              </span>
+            )}
+          </div>
         </div>
 
-        <Button
-          className={
-            "w-full mt-6 py-4 border-2 text-sm font-semibold rounded-full transition-all duration-300 px-8 py-6 text-md font-semibold" +
-            (isPrimary
-              ? " border-2 border-primary bg-primary hover:bg-white hover:text-primary"
-              : plan.highlightColor === "tertiary"
-              ? " border-tertiary bg-tertiary text-black hover:bg-white hover:text-black"
-              : " border-gray-900 bg-gray-900 text-white hover:bg-transparent hover:text-gray-900")
-          }
-          onClick={() =>
-            window.open(
+        <div className="flex-1 p-6 bg-white border-t border-gray-100">
+          <ul className="space-y-3.5 mb-6">
+            {plan.features.map((feature, index) => (
+              <li key={index} className="flex items-start">
+                <CheckCircle 
+                  className={`flex-shrink-0 mt-0.5 mr-3 h-5 w-5 ${
+                    feature.highlight 
+                      ? isPrimary 
+                        ? 'text-primary' 
+                        : isTertiary 
+                          ? 'text-tertiary' 
+                          : 'text-foreground'
+                      : 'text-gray-400'
+                  }`} 
+                />
+                <span className={`text-sm ${feature.highlight ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
+                  {feature.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+          
+          {plan.notes && (
+            <div className="mt-6 pt-5 border-t border-gray-100">
+              {plan.notes.map((note, i) => (
+                <p key={i} className="text-xs text-muted-foreground flex items-center">
+                  <Zap className="w-3 h-3 mr-2 text-yellow-500" />
+                  {note}
+                </p>
+              ))}
+            </div>
+          )}
+
+          <Button 
+            variant={isPrimary ? 'default' : isTertiary ? 'secondary' : 'outline'}
+            size="lg"
+            className={`w-full mt-6 font-medium ${isPrimary ? 'shadow-lg' : ''} ${isTertiary ? 'bg-tertiary hover:bg-tertiary/90' : ''}`}
+            onClick={() => window.open(
               `https://wa.me/919633611224?text=${encodeURIComponent(plan.whatsappText)}`,
               "_blank"
-            )
-          }
-        >
-          Choose {plan.name} Plan
-        </Button>
-      </CardContent>
-    </Card>
+            )}
+          >
+            Get Started
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </motion.div>
   );
 };
 
 const VirtualOfficePlans = () => {
   return (
-    <section id="virtual-office-plans" className="py-20 bg-background">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Choose Your Virtual Office Plan
+    <section id="pricing" className="py-16 md:py-24 bg-primary/20 px-4">
+      <div className="container px-4 mx-auto max-w-7xl">
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary mb-4">
+            <Zap className="w-4 h-4 mr-2" />
+            Flexible Pricing
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+            Choose Your Perfect Plan
           </h2>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Comprehensive annual plans designed to grow with your business needs
+          <p className="text-lg text-gray-700">
+            Scale your business with our comprehensive virtual office solutions
           </p>
         </div>
 
-        <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto">
-          {plans.map((p) => (
-            <PlanCard key={p.name} plan={p} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {plans.map((plan) => (
+            <PlanCard key={plan.name} plan={plan} />
           ))}
         </div>
       </div>

@@ -1,258 +1,408 @@
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { motion } from 'framer-motion';
-import { MapPin, Building, Mail, Phone, Check, Users } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Check, MapPin, Building, FileText, CreditCard, Shield, Users, Link as LinkIcon, ArrowRight, Phone, Star } from "lucide-react";
+import { motion, Variants } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VirtualOfficePlans from "@/components/VirtualOfficePlans";
 import { Helmet } from "react-helmet-async";
 
+interface ListItem {
+  id: number;
+  text: string;
+}
+
+// Animation variants
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+};
+
+const fadeIn = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.8 } }
+};
+
 const VirtualOfficeKakkanad = () => {
+  const navigate = useNavigate();
   const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "KommonSpace Virtual Office Kakkanad",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "10/1744, 1st Floor, Sowbhagya building, Athani",
-      "addressLocality": "Kakkanad",
-      "addressRegion": "Kerala",
-      "postalCode": "682030",
-      "addressCountry": "IN"
-    },
-    "telephone": "+919633611224",
-    "email": "hello@kommonspace.com",
-    "description": "Professional virtual office services in Kakkanad, Kochi with business address, mail handling, and registration support.",
-    "priceRange": "₹5,999-₹17,999"
-  };
 
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Virtual Office in Kakkanad - Professional Business Address | KommonSpace</title>
+        <title>Virtual Office in Kakkanad, Kochi | KommonSpace</title>
         <meta
           name="description"
-          content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year."
+          content="Get a virtual office in Kakkanad with KommonSpace. Establish your business presence in Kochi's IT hub with our premium virtual office services."
         />
         <link rel="canonical" href={canonicalUrl} />
-
-        <meta property="og:title" content="Virtual Office in Kakkanad - Professional Business Address | KommonSpace" />
-        <meta property="og:description" content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year." />
-
+      
+        <meta property="og:title" content="Virtual Office in Kakkanad, Kochi | KommonSpace" />
+        <meta property="og:description" content="Get a virtual office in Kakkanad with KommonSpace. Establish your business presence in Kochi's IT hub with our premium virtual office services." />
         <meta property="og:url" content={canonicalUrl} />
 
-        <meta name="twitter:title" content="Virtual Office in Kakkanad - Professional Business Address | KommonSpace" />
-        <meta name="twitter:description" content="Get a prestigious virtual office in Kakkanad, Kochi. Professional business address, mail handling, GST registration support. Starting at ₹5,999/year." />
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
+        <meta name="twitter:title" content="Virtual Office in Kakkanad, Kochi | KommonSpace" />
+        <meta name="twitter:description" content="Get a virtual office in Kakkanad with KommonSpace. Establish your business presence in Kochi's IT hub with our premium virtual office services." />
       </Helmet>
       <Navbar />
+    
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-transparent pt-24 md:pt-28 pb-24">
-        {/* Background */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/10 pt-28 pb-24">
+        {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
 
-          {/* Animated grid */}
-          <motion.svg
-            className="absolute inset-0 w-full h-full text-primary/30"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <motion.pattern
-                id="grid"
-                width="60"
-                height="60"
-                patternUnits="userSpaceOnUse"
-                animate={{ patternTransform: ["translate(0,0)", "translate(60,60)"] }}
-                transition={{
-                  duration: 40,
-                  ease: "linear",
-                  repeat: Infinity,
-                }}
-              >
-                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" />
-              </motion.pattern>
-
-              <radialGradient id="fade" cx="50%" cy="50%" r="70%">
-                <stop offset="0%" stopColor="white" stopOpacity="1" />
-                <stop offset="100%" stopColor="white" stopOpacity="0" />
-              </radialGradient>
-
-              <mask id="fade-mask" maskUnits="userSpaceOnUse">
-                <rect width="100%" height="100%" fill="url(#fade)" />
-              </mask>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" mask="url(#fade-mask)" />
-          </motion.svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="relative z-10"
+        {/* Animated grid with Framer Motion */}
+        <motion.svg
+          className="absolute inset-0 w-full h-full text-primary/30"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            {/* Animate the grid itself instead of moving rect */}
+            <motion.pattern
+              id="grid"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+              animate={{ patternTransform: ["translate(0,0)", "translate(60,60)"] }}
+              transition={{
+                duration: 40,
+                ease: "linear",
+                repeat: Infinity,
+              }}
             >
-              <div className="inline-flex items-center justify-center px-6 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                Premium Virtual Office Solutions
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
-                Virtual Office in <span className="text-primary">Kakkanad</span>
-              </h1>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Establish your business presence in Kakkanad's prime IT hub with our professional virtual office services.
-                Get a prestigious business address, mail handling, and complete business support.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-start">
-                <a href="#virtual-office-plans">
-                  <Button size="lg" className="border-2 border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 text-md font-semibold rounded-full">
-                    View Plans & Pricing
-                  </Button>
-                </a>
-                <Button size="lg" asChild className="bg-transparent rounded-full px-8 py-6 text-foreground text-md font-semibold border-2 border-muted-foreground/20 hover:bg-muted/50">
-                  <Link to="/virtual-office-kochi">
-                    <MapPin className="w-5 h-5 mr-2" />
-                    Explore All Locations
-                  </Link>
-                </Button>
-              </div>
+              <path
+                d="M 60 0 L 0 0 0 60"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.5"
+              />
+            </motion.pattern>
+
+            <radialGradient id="fade" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stopColor="white" stopOpacity="1" />
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+            </radialGradient>
+
+            <mask id="fade-mask" maskUnits="userSpaceOnUse">
+              <rect width="100%" height="100%" fill="url(#fade)" />
+            </mask>
+          </defs>
+
+          {/* Fixed rect covering whole area */}
+          <rect
+            width="100%"
+            height="100%"
+            fill="url(#grid)"
+            mask="url(#fade-mask)"
+          />
+        </motion.svg>
+      </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div 
+            className="max-w-4xl mx-auto text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
+            >
+              Premium Business Solutions
             </motion.div>
-          </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+              Virtual Office in <span className="bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">Kakkanad, Kochi</span>
+            </h1>
+            <motion.p 
+              className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              Establish your business presence in Kakkanad's prime IT hub with our premium virtual office services.
+              Get a prestigious business address, mail handling, and complete business support.
+            </motion.p>
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <a href="#virtual-office-plans" className="block w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/90 hover:opacity-90 text-white px-8 py-6 font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
+                >
+                  <span className="flex items-center">
+                    View Plans & Pricing
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Button>
+              </a>
+              <Button
+                onClick={() => navigate("/contact")}
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto border-2 border-primary/20 hover:border-primary/40 bg-white/50 backdrop-blur-sm text-foreground px-8 py-6 font-md font-semibold rounded-full group transition-all duration-300 hover:shadow-lg"
+              >
+                <span className="flex items-center">
+                  Book a Free Consultation
+                  <Phone className="ml-2 w-4 h-4 group-hover:animate-pulse" />
+                </span>
+              </Button>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Why Kakkanad Section */}
-      <section className="py-24 bg-muted/20">
+      {/* Location Details */}
+      <section className="py-20 bg-primary/20">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16 space-y-4">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-              Why Choose Kakkanad for Your <span className="text-primary">Virtual Office?</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Kakkanad is Kochi's most prestigious business district, offering unmatched connectivity and prestige for your business.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="border-border hover:border-primary/30 transition-colors">
-                <CardHeader >
-                  <Building className="w-8 h-8 text-primary mb-2" />
-                  <CardTitle>
-                    IT Hub Location</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Kakkanad is Kochi's premier IT destination, home to major tech companies and startups,
-                    giving your business instant credibility.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border hover:border-primary/30 transition-colors">
-                <CardHeader>
-                  <MapPin className="w-8 h-8 text-primary mb-2" />
-                  <CardTitle>Strategic Location</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Excellent connectivity to Kochi International Airport, metro stations, and major highways
-                    makes it accessible for clients and partners.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border hover:border-primary/30 transition-colors">
-                <CardHeader>
-                  <Users className="w-8 h-8 text-primary mb-2" />
-                  <CardTitle>Business Ecosystem</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Surrounded by corporate offices, banks, and business services, creating a professional
-                    environment for your virtual office address.
-                  </p>
-                </CardContent>
-              </Card>
+          <motion.div 
+            className="max-w-6xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="text-center mb-16">
+              <motion.span 
+                className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                Prime IT Hub Location
+              </motion.span>
+              <motion.h2 
+                className="text-3xl md:text-4xl font-bold text-foreground mb-6"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                Strategic Location in <span className="text-primary">Kakkanad, Kochi</span>
+              </motion.h2>
+              <motion.p 
+                className="text-lg text-muted-foreground max-w-3xl mx-auto"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                Kakkanad is Kochi's most prestigious business district, known as the IT hub of Kerala, offering unmatched connectivity and prestige for your business.
+              </motion.p>
             </div>
-          </div>
+
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4 p-5 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                      <MapPin className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">Prime Business Address</h3>
+                      <p className="text-muted-foreground">10/1744, 1st Floor, Sowbhagya building, Athani, Kakkanad, Kochi, 682030</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4 p-5 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                      <Building className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">IT Hub Location</h3>
+                      <p className="text-muted-foreground">Located in Kakkanad, the heart of Kochi's IT corridor with excellent connectivity to major business centers and the international airport.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4 p-5 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                      <Shield className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">Government Approved</h3>
+                      <p className="text-muted-foreground">Fully compliant address for company registration, GST, and all banking requirements.</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+              
+              <motion.div 
+                className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <div className="p-8">
+                  <h3 className="text-2xl font-semibold text-foreground mb-6">Why Choose Kakkanad?</h3>
+                  <ul className="space-y-4">
+                    {[
+                      { 
+                        id: 1, 
+                        text: "Kerala's premier IT and business district"
+                      },
+                      { 
+                        id: 2, 
+                        text: "Home to major tech companies and startups"
+                      },
+                      { 
+                        id: 3, 
+                        text: "Excellent connectivity to airport and city center"
+                      },
+                      { 
+                        id: 4, 
+                        text: "Modern infrastructure and amenities"
+                      },
+                      { 
+                        id: 5, 
+                        text: "Vibrant business ecosystem"
+                      },
+                      { 
+                        id: 6, 
+                        text: "Prestigious address for your business"
+                      }
+                    ].map((item) => (
+                      <motion.li 
+                        key={item.id}
+                        className="flex items-start space-x-3 group"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <div className="flex-shrink-0 mt-1">
+                          <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center text-green-500">
+                            <Check className="w-3.5 h-3.5" />
+                          </div>
+                        </div>
+                        <span className="text-muted-foreground group-hover:text-foreground transition-colors">{item.text}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
-              Benefits of Virtual Office in Kakkanad
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Prestigious Business Address</h3>
-                  <p className="text-muted-foreground">
-                    Use our Kakkanad address on your website, business cards, and legal documents to establish credibility.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Mail & Package Handling</h3>
-                  <p className="text-muted-foreground">
-                    Professional mail collection and forwarding services with instant notifications.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">GST Registration Support</h3>
-                  <p className="text-muted-foreground">
-                    Complete assistance with GST registration using your Kakkanad virtual office address.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Company Registration</h3>
-                  <p className="text-muted-foreground">
-                    Register your OPC, LLP, or Private Limited company with our compliant business address.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Cost-Effective Solution</h3>
-                  <p className="text-muted-foreground">
-                    Save on expensive office rent while maintaining a professional business presence.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <Check className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Flexible Plans</h3>
-                  <p className="text-muted-foreground">
-                    Choose from 5 comprehensive annual plans designed for different business needs.
-                  </p>
-                </div>
-              </div>
+          <motion.div 
+            className="max-w-6xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="text-center mb-16">
+              <motion.span 
+                className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                Why Choose Us
+              </motion.span>
+              <motion.h2 
+                className="text-3xl md:text-4xl font-bold text-foreground mb-6"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                Benefits of Our <span className="text-primary">Virtual Office</span>
+              </motion.h2>
+              <motion.p 
+                className="text-lg text-muted-foreground max-w-3xl mx-auto"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                Everything you need to establish and grow your business with a professional presence in Kakkanad.
+              </motion.p>
             </div>
-          </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+              {[
+                {
+                  icon: <MapPin className="w-6 h-6" />,
+                  title: "Prestigious Business Address",
+                  description: "Establish credibility with a prime Kakkanad business address in the heart of Kochi's IT hub."
+                },
+                {
+                  icon: <CreditCard className="w-6 h-6" />,
+                  title: "Cost Effective Solution",
+                  description: "Save up to 70% compared to traditional office space with no long-term leases or hidden costs."
+                },
+                {
+                  icon: <FileText className="w-6 h-6" />,
+                  title: "Legal & Compliance Ready",
+                  description: "Fully compliant address for company registration, GST, and all banking requirements."
+                },
+                {
+                  icon: <Users className="w-6 h-6" />,
+                  title: "Professional Support Team",
+                  description: "Dedicated team to handle your mail, calls, and business needs with the utmost professionalism."
+                },
+                {
+                  icon: <Building className="w-6 h-6" />,
+                  title: "Meeting Room Access",
+                  description: "Access to well-equipped meeting rooms and business lounges for client meetings and presentations."
+                },
+                {
+                  icon: <Shield className="w-6 h-6" />,
+                  title: "Secure & Confidential",
+                  description: "Your business information and mail are handled with the highest level of security and confidentiality."
+                }
+              ].map((feature, index) => (
+                <motion.div 
+                  key={index}
+                  className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground mb-3">{feature.title}</h3>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -260,26 +410,48 @@ const VirtualOfficeKakkanad = () => {
       <VirtualOfficePlans />
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-primary/5 via-background to-primary/5">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-              Ready to Establish Your Business in <span className="text-primary">Kakkanad?</span>
+      <section className="relative py-20 bg-gradient-to-br from-primary to-primary/90 overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTkgMUgxdjU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')]"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            className="max-w-4xl mx-auto text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              Ready to Establish Your Business in Kakkanad?
             </h2>
-            <p className="text-xl text-muted-foreground mb-8">
+            <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
               Join hundreds of businesses who trust KommonSpace for their virtual office needs in Kakkanad.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="border-2 border-primary hover:bg-transparent hover:border-primary hover:text-primary rounded-full px-8 py-6 text-md font-semibold">
-                <Phone className="w-5 h-5" />
-                Call +919633611224
+              <Button
+                size="lg"
+                variant="secondary"
+                className="bg-white text-primary hover:bg-white/90 px-8 py-6 text-lg font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                <span className="flex items-center">
+                  Get Started Today
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Button>
-              <Button variant="outline" size="lg" className="border-2 border-tertiary bg-transparent hover:bg-tertiary rounded-full px-8 py-6 text-md font-semibold">
-                <Mail className="w-5 h-5" />
-                Email Us
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-2 border-white/20 hover:bg-white/10 text-primary hover:text-white px-8 py-6 text-lg font-semibold rounded-full group transition-all duration-300"
+              >
+                <span className="flex items-center">
+                  <Phone className="w-5 h-5 mr-2 group-hover:animate-pulse" />
+                  +91 96336 11224
+                </span>
               </Button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

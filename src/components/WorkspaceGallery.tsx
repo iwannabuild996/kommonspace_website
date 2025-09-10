@@ -1,48 +1,57 @@
 import { motion } from 'framer-motion';
 import { ImageIcon } from 'lucide-react';
+import img1 from '@/assets/1.webp'
+import img2 from '@/assets/2.webp'
+import img3 from '@/assets/3.webp'
+import img4 from '@/assets/4.webp'
+import img5 from '@/assets/5.webp'
+import img6 from '@/assets/6.webp'
+
+
+
 
 const workspaceImages = [
   {
     id: 1,
-    src: 'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+    src: img1,
     alt: 'Modern coworking space with natural light',
     category: 'Open Workspace'
   },
   {
     id: 2,
-    src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+    src: img2,
     alt: 'Private office with glass walls',
     category: 'Private Office'
   },
   {
     id: 3,
-    src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+    src: img3,
     alt: 'Comfortable lounge area',
     category: 'Lounge Area'
   },
   {
     id: 4,
-    src: 'https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-    alt: 'Meeting room with modern design',
-    category: 'Meeting Room'
+    src: img4,
+    alt: 'Modern coworking space with natural light',
+    category: 'Open Workspace'
   },
   {
     id: 5,
-    src: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-    alt: 'Cafeteria and kitchen area',
-    category: 'Cafeteria'
+    src: img5,
+    alt: 'Private office with glass walls',
+    category: 'Private Office'
   },
   {
     id: 6,
-    src: 'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-    alt: 'Well-equipped conference room',
-    category: 'Conference Room'
-  },
+    src: img6,
+    alt: 'Comfortable lounge area',
+    category: 'Lounge Area'
+  }
 ];
 
 const WorkspaceGallery = () => {
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-16 md:py-24 bg-tertiary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">

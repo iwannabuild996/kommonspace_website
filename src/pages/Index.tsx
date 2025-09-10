@@ -7,6 +7,7 @@ import CoworkingTeaser from "@/components/CoworkingTeaser";
 import CallToActionBanner from "@/components/CallToActionBanner";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
+import FAQSection from "@/components/FAQSection";
 
 const Index = () => {
   return (
@@ -30,10 +31,11 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <WorkspaceGallery />
         <VirtualOfficePlans />
+        <WorkspaceGallery />
         <CoworkingTeaser />
         <CallToActionBanner />
+        <FAQSection />
         <Footer />
       </main>
     </div>

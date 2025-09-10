@@ -18,10 +18,10 @@ const MiniFeature = ({ icon: Icon, title, description }: { icon: LucideIcon; tit
         <Icon className="h-5 w-5" />
       </div>
       <div className="ml-4">
-        <h3 className="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors duration-300">
+        <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors duration-300">
           {title}
         </h3>
-        <p className="text-xs text-gray-500 mt-1">{description}</p>
+        <p className="text-sm text-gray-500 mt-1">{description}</p>
       </div>
     </div>
   </motion.div>
@@ -42,19 +42,23 @@ const ManagedOffice = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-transparent pt-24 md:pt-32">
+      <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
         {/* Background */}
+
+        {/* Animated grid */}
         <div className="absolute inset-0 overflow-hidden">
+          {/* Gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
 
-          {/* Animated grid */}
+          {/* Animated grid with Framer Motion */}
           <motion.svg
             className="absolute inset-0 w-full h-full text-primary/30"
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
             <defs>
+              {/* Animate the grid itself instead of moving rect */}
               <motion.pattern
                 id="grid"
                 width="60"
@@ -67,10 +71,31 @@ const ManagedOffice = () => {
                   repeat: Infinity,
                 }}
               >
-                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" />
+                <path
+                  d="M 60 0 L 0 0 0 60"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="0.5"
+                />
               </motion.pattern>
+
+              <radialGradient id="fade" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stopColor="white" stopOpacity="1" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </radialGradient>
+
+              <mask id="fade-mask" maskUnits="userSpaceOnUse">
+                <rect width="100%" height="100%" fill="url(#fade)" />
+              </mask>
             </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
+
+            {/* Fixed rect covering whole area */}
+            <rect
+              width="100%"
+              height="100%"
+              fill="url(#grid)"
+              mask="url(#fade-mask)"
+            />
           </motion.svg>
         </div>
 
@@ -94,12 +119,12 @@ const ManagedOffice = () => {
                 Move into a professionally managed office space with all amenities included. Focus on your business while we handle the rest.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-12">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <Button
                   onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                   className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-medium rounded-full transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  Book a Tour
+                  Get Started
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
                 <Button
@@ -113,35 +138,35 @@ const ManagedOffice = () => {
             </motion.div>
 
             {/* Features Grid */}
-            <div className="grid grid-cols-2 gap-4 max-w-lg">
-                <MiniFeature
-                  icon={Building2}
-                  title="Prime Locations"
-                  description="Prestigious business addresses in Kochi"
-                />
-                <MiniFeature
-                  icon={Users2}
-                  title="Flexible Terms"
-                  description="Monthly or annual contracts available"
-                />
-                <MiniFeature
-                  icon={ShieldCheck}
-                  title="All Inclusive"
-                  description="Utilities, maintenance & support included"
-                />
-                <MiniFeature
-                  icon={Headphones}
-                  title="Dedicated Support"
-                  description="24/7 professional assistance"
-                />
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-lg">
+              <MiniFeature
+                icon={Building2}
+                title="Prime Locations"
+                description="Prestigious business addresses in Kochi"
+              />
+              <MiniFeature
+                icon={Users2}
+                title="Flexible Terms"
+                description="Monthly or annual contracts available"
+              />
+              <MiniFeature
+                icon={ShieldCheck}
+                title="All Inclusive"
+                description="Utilities, maintenance & support included"
+              />
+              <MiniFeature
+                icon={Headphones}
+                title="Dedicated Support"
+                description="24/7 professional assistance"
+              />
+            </div>
 
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-primary/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -188,9 +213,12 @@ const ManagedOffice = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-primary/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-primary to-primary/90 rounded-2xl p-8 md:p-12 text-white">
+          <div className="relative bg-gradient-to-r from-primary to-primary/90 rounded-2xl p-8 md:p-12 text-white">
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTkgMUgxdjU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')]"></div>
+            </div>
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Elevate Your Workspace?</h2>
               <p className="text-lg text-white/90 mb-8">
