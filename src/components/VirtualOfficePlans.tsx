@@ -1,8 +1,7 @@
 
 import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Check, Building, FileText, Users, Award, Crown, ArrowRight, Zap, CheckCircle } from "lucide-react";
+import { Building, FileText, Users, Award, Crown, ArrowRight, Zap, CheckCircle } from "lucide-react";
 
 type Plan = {
   name: string;

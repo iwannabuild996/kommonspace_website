@@ -75,10 +75,9 @@ const Navbar = () => {
             ))}
             <Button
               onClick={handleWhatsAppClick}
-              className="relative overflow-hidden group bg-tertiary text-black hover:bg-primary hover:text-white font-semibold rounded-full border-2 border-tertiary transition-all duration-300 px-6 h-10"
+              className="relative overflow-hidden group bg-tertiary text-black hover:bg-tertiary/80 font-semibold rounded-full border-2 border-tertiary transition-all duration-300 px-6 h-10"
             >
               <span className="relative z-10">Get Started</span>
-              <span className="absolute inset-0 bg-primary transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
             </Button>
           </div>
 
@@ -127,7 +126,7 @@ const Navbar = () => {
               handleWhatsAppClick();
               setIsMobileMenuOpen(false);
             }}
-            className="w-full mt-2 bg-tertiary text-black hover:text-white font-semibold rounded-full border-2 border-tertiary transition-colors duration-300 h-12 text-base"
+            className="w-full mt-2 bg-tertiary hover:bg-tertiary/80 text-black hover:text-white font-semibold rounded-full border-2 border-tertiary  duration-300 h-12 text-base"
           >
             Get Started
           </Button>

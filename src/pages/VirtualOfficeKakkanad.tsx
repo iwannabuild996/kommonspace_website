@@ -146,7 +146,7 @@ const VirtualOfficeKakkanad = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <a href="#virtual-office-plans" className="block w-full sm:w-auto">
+              <a href="#pricing" className="block w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/90 hover:opacity-90 text-white px-8 py-6 font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
@@ -430,6 +430,7 @@ const VirtualOfficeKakkanad = () => {
               Join hundreds of businesses who trust KommonSpace for their virtual office needs in Kakkanad.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#pricing" className="block w-full sm:w-auto">
               <Button
                 size="lg"
                 variant="secondary"
@@ -440,8 +441,10 @@ const VirtualOfficeKakkanad = () => {
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Button>
+              </a>
               <Button
                 variant="outline"
+                onClick={() => navigate("/contact")}
                 size="lg"
                 className="border-2 border-white/20 hover:bg-white/10 text-primary hover:text-white px-8 py-6 text-lg font-semibold rounded-full group transition-all duration-300"
               >

@@ -30,7 +30,7 @@ const MiniFeature = ({ icon: Icon, title }: { icon: React.ElementType; title: st
 
 const Hero = () => {
   const scrollToPlans = () => {
-    const plansSection = document.getElementById("virtual-office-plans");
+    const plansSection = document.getElementById("pricing");
     plansSection?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -166,12 +166,25 @@ const Hero = () => {
                 </motion.div>
               </motion.div>
 
+
               <div className="flex flex-col sm:flex-row gap-4 text-sm text-gray-500">
                 <div className="flex items-center">
                   <div className="flex -space-x-2 mr-3">
-                    {[1, 2, 3].map((i) => (
-                      <img key={i} src="https://randomuser.me/api/portraits/women/43.jpg" className="w-8 h-8 rounded-full bg-white/20 border-2 border-gray-200"></img>
-                    ))}
+                    <img 
+                      src="https://randomuser.me/api/portraits/women/43.jpg" 
+                      alt="Business owner"
+                      className="w-8 h-8 rounded-full bg-white/20 border-2 border-white"
+                    />
+                    <img 
+                      src="https://randomuser.me/api/portraits/men/32.jpg" 
+                      alt="Business owner"
+                      className="w-8 h-8 rounded-full bg-white/20 border-2 border-white"
+                    />
+                    <img 
+                      src="https://randomuser.me/api/portraits/women/68.jpg" 
+                      alt="Business owner"
+                      className="w-8 h-8 rounded-full bg-white/20 border-2 border-white"
+                    />
                   </div>
                   <span>Trusted by 500+ businesses</span>
                 </div>

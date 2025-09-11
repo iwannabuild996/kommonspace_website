@@ -125,14 +125,6 @@ const CompanyRegistrationVirtualOffice = () => {
                 Start Registration Process
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              
-              <Button 
-                variant="outline" 
-                className="px-8 py-6 text-base font-semibold rounded-full border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
-              >
-                <Phone className="mr-2 h-4 w-4" />
-                +91 96336 11224
-              </Button>
             </motion.div>
             
             <motion.div 

@@ -1,10 +1,20 @@
 
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const CallToActionBanner = () => {
+  const navigate = useNavigate();
+  const handleGetStarted = () => {
+    window.open('https://wa.me/919633611224?text=I%27m%20interested%20in%20the%20Starter%20Plan%20(₹5,999/year)%20for%20virtual%20office%20services', '_blank');
+  };
+
+  const handleScheduleCall = () => {
+    navigate('/contact');
+  };
+  
   return (
-    <section className="relative py-20 bg-gradient-to-r from-primary to-primary/80">
+    <section className="relative py-20 bg-gradient-to-r from-primary to-primary/80 overflow-hidden">
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTkgMUgxdjU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')]"></div>
       </div>
@@ -21,17 +31,22 @@ const CallToActionBanner = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
+              onClick={handleGetStarted}
               size="lg"
-              className="bg-white border-2 border-white text-primary hover:text-tertiary px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
+              className="relative z-10 bg-white border-2 border-white text-primary hover:bg-white/80 hover:border-primary/20 px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
             >
-              Get Started with ₹5,999/year
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <span className="flex items-center">
+                Get Started with ₹5,999/year
+                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+              </span>
             </Button>
 
             <Button
+              onClick={handleScheduleCall}
               size="lg"
-              className=" bg-tertiary text-black hover:bg-tertiary hover:bg-white px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300"
+              className="relative z-10 bg-tertiary hover:bg-tertiary/90 text-foreground px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 border-2 border-tertiary shadow-lg hover:shadow-xl"
             >
+              <Phone className="w-5 h-5 mr-2 inline" />
               Schedule a Call
             </Button>
           </div>

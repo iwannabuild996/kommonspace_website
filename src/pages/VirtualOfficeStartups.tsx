@@ -7,8 +7,11 @@ import Footer from "@/components/Footer";
 import VirtualOfficePlans from "@/components/VirtualOfficePlans";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 
 const VirtualOfficeStartups = () => {
+
+  const navigate = useNavigate();
 
   // Add structured data for startups
   const structuredData = {
@@ -62,7 +65,7 @@ const VirtualOfficeStartups = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-transparent pt-24 md:py-28">
+      <section className="relative overflow-hidden bg-transparent pt-24 py-16 md:py-28">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
@@ -122,12 +125,13 @@ const VirtualOfficeStartups = () => {
                 complete registration support, and all the tools you need to establish credibility from day one.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#virtual-office-plans">
+                <a href="#pricing">
                   <Button size="lg" className="border-2 border-primary bg-primary hover:bg-transparent hover:border-primary hover:text-primary px-8 py-6 text-md font-semibold rounded-full">
                     <Lightbulb className="w-5 h-5 mr-2" />
                     Start Your Journey
                   </Button>
                 </a>
+
                 <Button size="lg" asChild variant="outline" className="bg-transparent rounded-full px-8 py-6 text-foreground text-md font-semibold border-2 border-muted-foreground/20 hover:bg-muted/50">
                   <Link to="/virtual-office-kochi">
                     <MapPin className="w-5 h-5 mr-2" />
@@ -148,7 +152,7 @@ const VirtualOfficeStartups = () => {
         </div>
 
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -238,7 +242,7 @@ const VirtualOfficeStartups = () => {
         </div>
 
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -316,40 +320,12 @@ const VirtualOfficeStartups = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-primary/5 to-primary/10">
-        <div className="container mx-auto px-4 text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Launch Your Startup?            
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Get started with a professional virtual office today and give your business the foundation it deserves.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 text-md font-semibold rounded-full">
-                <Lightbulb className="w-5 h-5 mr-2" />
-                Get Started Now
-              </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-2 border-foreground/20 hover:bg-foreground/5 px-8 py-6 text-md font-semibold rounded-full">
-                <Phone className="w-5 h-5 mr-2" />
-                Talk to an Expert
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <VirtualOfficePlans />
 
       {/* Testimonials Section */}
       <section className="py-24 bg-gradient-to-b from-background to-muted/5">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -419,7 +395,7 @@ const VirtualOfficeStartups = () => {
       {/* FAQ Section */}
       <section className="py-24 bg-gradient-to-b from-background to-muted/5">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -469,43 +445,6 @@ const VirtualOfficeStartups = () => {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="relative py-24 bg-gradient-to-br from-primary/80 to-primary/80">
-      <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTkgMUgxdjU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')]"></div>
-        </div>
-        <div className="container mx-auto px-4 text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
-              Ready to Launch Your Startup in Kochi?
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8 text-white">
-              Join the growing community of successful startups who started their journey with KommonSpace.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 text-md font-semibold rounded-full">
-                <Phone className="w-5 h-5 mr-2" />
-                Call +919633611224
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="bg-white/20 text-white border-2 border-white/20 hover:bg-white/5 px-8 py-6 text-md font-semibold rounded-full"
-              >
-                <Mail className="w-5 h-5 mr-2" />
-                Email Us Today
-              </Button>
-            </div>
-          </motion.div>
         </div>
       </section>
 

@@ -6,7 +6,6 @@ import VirtualOfficePlans from "@/components/VirtualOfficePlans";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion, Variants } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 interface ListItem {
   id: number;
@@ -146,7 +145,7 @@ const VirtualOfficeKochi = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <a href="#virtual-office-plans" className="block w-full sm:w-auto">
+              <a href="#pricing" className="block w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/90 hover:opacity-90 text-white px-8 py-6 text-md font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
@@ -432,7 +431,7 @@ const VirtualOfficeKochi = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a 
-                href="#virtual-office-plans"
+                href="#pricing"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-block"
