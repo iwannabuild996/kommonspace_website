@@ -127,7 +127,7 @@ const Navbar = () => {
               handleWhatsAppClick();
               setIsMobileMenuOpen(false);
             }}
-            className="w-full mt-2 bg-tertiary text-black hover:bg-primary hover:text-white font-semibold rounded-full border-2 border-tertiary transition-colors duration-300 h-12 text-base"
+            className="w-full mt-2 bg-tertiary text-black hover:text-white font-semibold rounded-full border-2 border-tertiary transition-colors duration-300 h-12 text-base"
           >
             Get Started
           </Button>
