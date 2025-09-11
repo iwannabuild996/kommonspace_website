@@ -216,7 +216,7 @@ const Contact = () => {
                 >
                   <Button 
                     type="submit" 
-                    className="w-full text-white font-semibold py-3.5 rounded-xl border-0 hover:shadow-lg hover:scale-[1.02] active:scale-100 transition-all duration-300 group"
+                    className="w-full text-white font-semibold py-3.5 rounded-full border-0 hover:shadow-lg hover:scale-[1.02] active:scale-100 transition-all duration-300 group"
                   >
                     <span className="relative z-10 flex items-center justify-center">
                       <span >

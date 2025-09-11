@@ -61,13 +61,18 @@ const VirtualOfficeKochi = () => {
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/10 pt-28 pb-24">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"></div>
+          {/* Gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+
+          {/* Animated grid with Framer Motion */}
           <motion.svg
             className="absolute inset-0 w-full h-full text-primary/30"
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
             <defs>
+              {/* Animate the grid itself instead of moving rect */}
               <motion.pattern
                 id="grid"
                 width="60"
@@ -80,10 +85,31 @@ const VirtualOfficeKochi = () => {
                   repeat: Infinity,
                 }}
               >
-                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" />
+                <path
+                  d="M 60 0 L 0 0 0 60"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="0.5"
+                />
               </motion.pattern>
+
+              <radialGradient id="fade" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stopColor="white" stopOpacity="1" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </radialGradient>
+
+              <mask id="fade-mask" maskUnits="userSpaceOnUse">
+                <rect width="100%" height="100%" fill="url(#fade)" />
+              </mask>
             </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
+
+            {/* Fixed rect covering whole area */}
+            <rect
+              width="100%"
+              height="100%"
+              fill="url(#grid)"
+              mask="url(#fade-mask)"
+            />
           </motion.svg>
         </div>
 
@@ -123,7 +149,7 @@ const VirtualOfficeKochi = () => {
               <a href="#virtual-office-plans" className="block w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/90 hover:opacity-90 text-white px-8 py-6 text-lg font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
+                  className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/90 hover:opacity-90 text-white px-8 py-6 text-md font-semibold rounded-full group transition-all duration-300 hover:shadow-lg hover:scale-105"
                 >
                   <span className="flex items-center">
                     View Plans & Pricing
@@ -135,7 +161,7 @@ const VirtualOfficeKochi = () => {
                 onClick={() => navigate("/contact")}
                 variant="outline"
                 size="lg"
-                className="w-full sm:w-auto border-2 border-primary/20 hover:border-primary/40 bg-white/50 backdrop-blur-sm text-foreground px-8 py-6 text-lg font-semibold rounded-full group transition-all duration-300 hover:shadow-lg"
+                className="w-full sm:w-auto border-2 border-primary/20 hover:border-primary/40 bg-white/50 backdrop-blur-sm text-foreground px-8 py-6 text-md font-semibold rounded-full group transition-all duration-300 hover:shadow-lg"
               >
                 <span className="flex items-center">
                   Book a Free Consultation
@@ -440,25 +466,6 @@ const VirtualOfficeKochi = () => {
               </motion.div>
             </div>
             
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-white/80">
-              <div className="flex items-center">
-                <div className="flex -space-x-2 mr-3">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-white/20 border-2 border-white/30"></div>
-                  ))}
-                </div>
-                <span>Trusted by 500+ businesses</span>
-              </div>
-              <div className="hidden sm:block w-px h-6 bg-white/30"></div>
-              <div className="flex items-center">
-                <div className="flex items-center text-amber-300 mr-2">
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
-                <span>Rated 4.9/5 from 120+ reviews</span>
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>

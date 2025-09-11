@@ -40,7 +40,7 @@ const Hero = () => {
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-white via-tertiary/15 to-tertiary/10 backdrop-blur-sm" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
 
         {/* Animated grid with Framer Motion */}
         <motion.svg
@@ -55,12 +55,6 @@ const Hero = () => {
               width="60"
               height="60"
               patternUnits="userSpaceOnUse"
-              animate={{ patternTransform: ["translate(0,0)", "translate(60,60)"] }}
-              transition={{
-                duration: 40,
-                ease: "linear",
-                repeat: Infinity,
-              }}
             >
               <path
                 d="M 60 0 L 0 0 0 60"
@@ -157,7 +151,7 @@ const Hero = () => {
                     size="lg"
                     className="relative rounded-full "
                   >
-                    <span className="relative z-10 flex items-center font-semibold text-lg">
+                    <span className="relative z-10 flex items-center font-semibold text-md">
                       Explore Office Plans
                       <motion.span
                         className="ml-2"

@@ -121,7 +121,7 @@ const GSTRegistrationVirtualOffice = () => {
             >
               <Button
                 onClick={() => window.open('https://wa.me/919633611224?text=I want to register for GST with virtual office in Kochi', '_blank')}
-                className="px-8 py-6 text-base font-semibold border-2 border-primary bg-primary hover:bg-transparent text-white hover:text-primary shadow-lg hover:shadow-primary/30 transition-all duration-300"
+                className="px-8 py-6 text-base font-semibold border-2 border-primary bg-primary rounded-full hover:bg-transparent text-white hover:text-primary shadow-lg hover:shadow-primary/30 transition-all duration-300"
               >
                 Start GST Registration
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -129,7 +129,7 @@ const GSTRegistrationVirtualOffice = () => {
 
               <Button
                 variant="outline"
-                className="px-8 py-6 text-base font-semibold border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
+                className="px-8 py-6 text-base font-semibold border-2 rounded-full border-primary/20 hover:border-primary/40 hover:bg-primary/5"
               >
                 <Phone className="mr-2 h-4 w-4" />
                 +91 96336 11224
@@ -211,113 +211,84 @@ const GSTRegistrationVirtualOffice = () => {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <div className="space-y-6">
-              {[
-                {
-                  step: 1,
-                  title: "Choose Virtual Office Plan",
-                  description: "Select our Professional plan (₹11,999/year) that includes GST registration assistance and virtual office address for GSTIN application.",
-                  icon: <Building className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 2,
-                  title: "Gather Required Documents",
-                  description: "Collect PAN card, Aadhaar, virtual office agreement, business registration certificate, and bank account details.",
-                  icon: <FileText className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 3,
-                  title: "Create GST Portal Account",
-                  description: "Register on GST portal using your PAN and mobile number. Verify through OTP and create login credentials.",
-                  icon: <Shield className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 4,
-                  title: "Fill GST REG-01 Form",
-                  description: "Complete the online application form with business details, virtual office address, and promoter information.",
-                  icon: <FileText className="w-5 h-5 text-primary" />
-                }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                >
-                  <Card className="border-2 border-primary/20 hover:border-primary/40 transition-all hover:shadow-lg">
-                    <CardHeader className="flex flex-row items-start space-x-4 pb-2">
-                      <div className="bg-primary/10 p-2 rounded-lg">
+            {[
+              {
+                step: 1,
+                title: "Choose Virtual Office Plan",
+                description: "Select our Professional plan (₹11,999/year) that includes GST registration assistance and virtual office address for GSTIN application.",
+                icon: <Building className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 2,
+                title: "Gather Required Documents",
+                description: "Collect PAN card, Aadhaar, virtual office agreement, business registration certificate, and bank account details.",
+                icon: <FileText className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 3,
+                title: "Create GST Portal Account",
+                description: "Register on GST portal using your PAN and mobile number. Verify through OTP and create login credentials.",
+                icon: <Shield className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 4,
+                title: "Fill GST REG-01 Form",
+                description: "Complete the online application form with business details, virtual office address, and promoter information.",
+                icon: <FileText className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 5,
+                title: "Upload Documents",
+                description: "Upload scanned copies of all required documents including virtual office NOC and address proof documents.",
+                icon: <FileText className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 6,
+                title: "Submit Application",
+                description: "Review all details, make payment if applicable, and submit the application. Get ARN (Application Reference Number).",
+                icon: <Check className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 7,
+                title: "Verification Process",
+                description: "GST officer may conduct physical verification of virtual office address. We handle this on your behalf.",
+                icon: <Shield className="w-5 h-5 text-primary" />
+              },
+              {
+                step: 8,
+                title: "Receive GSTIN",
+                description: "Get your 15-digit GSTIN certificate and login credentials for GST portal. Start filing returns and compliance.",
+                icon: <BadgeCheck className="w-5 h-5 text-primary" />
+              }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: (i % 4) * 0.1 }}
+                className="h-full"
+              >
+                <Card className="h-full border-2 border-primary/20 hover:border-primary/40 transition-all hover:shadow-lg flex flex-col">
+                  <CardHeader className="flex-1 flex flex-col">
+                    <div className="flex items-start space-x-4">
+                      <div className="bg-primary/10 p-2 rounded-lg flex-shrink-0">
                         {item.icon}
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-2">
                         <div className="flex items-center space-x-2">
-                          <div className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                          <div className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0">
                             {item.step}
                           </div>
-                          <CardTitle className="text-lg">{item.title}</CardTitle>
+                          <CardTitle className="text-lg leading-tight">{item.title}</CardTitle>
                         </div>
                         <p className="text-sm text-muted-foreground">{item.description}</p>
                       </div>
-                    </CardHeader>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="space-y-6">
-              {[
-                {
-                  step: 5,
-                  title: "Upload Documents",
-                  description: "Upload scanned copies of all required documents including virtual office NOC and address proof documents.",
-                  icon: <FileText className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 6,
-                  title: "Submit Application",
-                  description: "Review all details, make payment if applicable, and submit the application. Get ARN (Application Reference Number).",
-                  icon: <Check className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 7,
-                  title: "Verification Process",
-                  description: "GST officer may conduct physical verification of virtual office address. We handle this on your behalf.",
-                  icon: <Shield className="w-5 h-5 text-primary" />
-                },
-                {
-                  step: 8,
-                  title: "Receive GSTIN",
-                  description: "Get your 15-digit GSTIN certificate and login credentials for GST portal. Start filing returns and compliance.",
-                  icon: <BadgeCheck className="w-5 h-5 text-primary" />
-                }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                >
-                  <Card className="border-2 border-primary/20 hover:border-primary/40 transition-all hover:shadow-lg">
-                    <CardHeader className="flex flex-row items-start space-x-4 pb-2">
-                      <div className="bg-primary/10 p-2 rounded-lg">
-                        {item.icon}
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-center space-x-2">
-                          <div className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
-                            {item.step}
-                          </div>
-                          <CardTitle className="text-lg">{item.title}</CardTitle>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
-                      </div>
-                    </CardHeader>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

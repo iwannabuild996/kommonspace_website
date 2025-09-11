@@ -172,7 +172,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
           </div>
         </div>
 
-        <div className="flex-1 p-6 bg-white border-t border-gray-100">
+        <div className="flex-1 p-6 bg-white border-t border-gray-100 flex flex-col justify-between">
           <ul className="space-y-3.5 mb-6">
             {plan.features.map((feature, index) => (
               <li key={index} className="flex items-start">
