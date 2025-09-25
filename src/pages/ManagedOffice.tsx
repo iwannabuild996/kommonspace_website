@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CallToActionBanner from '@/components/CallToActionBanner';
+import { Link } from 'react-router-dom';
 
 const MiniFeature = ({ icon: Icon, title, description }: { icon: LucideIcon; title: string; description: string }) => (
   <motion.div
@@ -120,19 +121,15 @@ const ManagedOffice = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-medium rounded-full transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  Get Started
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-                <Button
-                  variant="outline"
-                  className="bg-white/90 hover:bg-white text-gray-700 border-gray-200 px-8 py-6 text-base font-medium rounded-full transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  View Pricing
-                </Button>
+                <Link to="/contact">
+                  <Button
+                    onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-medium rounded-full transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg"
+                  >
+                    Get Started
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </Link>
               </div>
 
             </motion.div>

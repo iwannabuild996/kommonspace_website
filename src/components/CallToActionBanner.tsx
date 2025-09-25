@@ -6,13 +6,13 @@ import { useNavigate } from "react-router-dom";
 const CallToActionBanner = () => {
   const navigate = useNavigate();
   const handleGetStarted = () => {
-    window.open('https://wa.me/919633611224?text=I%27m%20interested%20in%20the%20Starter%20Plan%20(₹5,999/year)%20for%20virtual%20office%20services', '_blank');
+    window.open('https://wa.me/919633611224?text=I%27m%20inte rested%20in%20the%20Starter%20Plan%20(₹5,999/year)%20for%20virtual%20office%20services', '_blank');
   };
 
   const handleScheduleCall = () => {
     navigate('/contact');
   };
-  
+
   return (
     <section className="relative py-20 bg-gradient-to-r from-primary to-primary/80 overflow-hidden">
       <div className="absolute inset-0 opacity-5">
@@ -30,16 +30,17 @@ const CallToActionBanner = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button
-              onClick={handleGetStarted}
-              size="lg"
-              className="relative z-10 bg-white border-2 border-white text-primary hover:bg-white/80 hover:border-primary/20 px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
-              <span className="flex items-center">
-                Get Started with ₹5,999/year
-                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Button>
+            <a href="#pricing">
+              <Button
+                size="lg"
+                className="relative z-10 bg-white border-2 border-white text-primary hover:bg-white/80 hover:border-primary/20 px-8 py-6 text-lg font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                <span className="flex items-center">
+                  Get Started with ₹8,999/year
+                  <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Button>
+            </a>
 
             <Button
               onClick={handleScheduleCall}

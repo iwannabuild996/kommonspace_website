@@ -37,13 +37,15 @@ const CoworkingTeaser = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-tertiary font-semibold text-black bg-tertiary hover:bg-transparent hover:border-tertiary px-8 py-6 text-lg rounded-full"
-              >
-                Explore Our Space
-              </Button>
+              <a href="#workspace-gallery">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-2 border-tertiary font-semibold text-black bg-tertiary hover:bg-transparent hover:border-tertiary px-8 py-6 text-lg rounded-full"
+                >
+                  Explore Our Space
+                </Button>
+              </a>
             </div>
           </div>
         </div>
