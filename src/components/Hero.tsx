@@ -152,7 +152,7 @@ const Hero = () => {
                     className="relative rounded-full "
                   >
                     <span className="relative z-10 flex items-center font-semibold text-md">
-                      Explore Office Plans
+                      Explore Plans
                       <motion.span
                         className="ml-2"
                         initial={{ x: 0 }}
