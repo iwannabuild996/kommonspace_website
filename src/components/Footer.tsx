@@ -137,15 +137,20 @@ const Footer = () => {
       <div className="border-t border-gray-800 py-6">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm">
-              &copy; {currentYear} KommonSpace. All rights reserved.
-            </p>
+            <div className="flex flex-col items-center md:items-start">
+              <p className="text-gray-500 text-sm">
+                &copy; {currentYear} KommonSpace. All rights reserved.
+              </p>
+              <span className="text-white/80 text-xs mt-1">
+                Powered by <a href="https://www.iwannabuild.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary transition-colors">IWB</a>
+              </span>
+            </div>
             <div className="flex space-x-6 mt-4 md:mt-0">
               {legalLinks.map((link, index) => (
                 <Link 
                   key={index}
                   to={link.path} 
-                  className="text-sm text-gray-500 hover:text-white transition-colors"
+                  className="text-xs text-gray-500 hover:text-white transition-colors"
                 >
                   {link.name}
                 </Link>
