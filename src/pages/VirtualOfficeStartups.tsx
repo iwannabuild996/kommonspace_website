@@ -33,7 +33,7 @@ const VirtualOfficeStartups = () => {
     "description": "Affordable virtual office solutions designed specifically for startups in Kochi. Professional business address, mail handling, GST registration support.",
     "offers": {
       "@type": "Offer",
-      "priceRange": "₹5,999-₹17,999",
+      "priceRange": "₹12,000",
       "priceCurrency": "INR"
     },
     "audience": {
@@ -49,16 +49,16 @@ const VirtualOfficeStartups = () => {
       <Navbar />
       <Helmet>
         <title>Virtual Office for Startups in Kochi - Launch Your Business | KommonSpace</title>
-        <meta name="description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹5,999/year. Start your entrepreneurial journey today." />
+        <meta name="description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹12,000/year. Start your entrepreneurial journey today." />
         <link rel="canonical" href={window.location.origin + window.location.pathname} />
 
         <meta property="og:title" content="Virtual Office for Startups in Kochi - Launch Your Business | KommonSpace" />
-        <meta property="og:description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹5,999/year. Start your entrepreneurial journey today." />
+        <meta property="og:description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹12,000/year. Start your entrepreneurial journey today." />
 
         <meta property="og:url" content={window.location.origin + window.location.pathname} />
 
         <meta name="twitter:title" content="Virtual Office for Startups in Kochi - Launch Your Business | KommonSpace" />
-        <meta name="twitter:description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹5,999/year. Start your entrepreneurial journey today." />
+        <meta name="twitter:description" content="Perfect virtual office solutions for startups in Kochi. Get professional business address, GST registration support, and mail handling from ₹12,000/year. Start your entrepreneurial journey today." />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
         </script>
@@ -185,7 +185,7 @@ const VirtualOfficeStartups = () => {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-foreground">Cost-Effective Launch</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Save up to 90% on office costs. Start with just ₹499/month instead of spending ₹15,000+ on physical office rent and deposits.
+                    Save up to 90% on office costs. Start with just ₹1000/month instead of spending ₹15,000+ on physical office rent and deposits.
                   </p>
                 </div>
               </div>

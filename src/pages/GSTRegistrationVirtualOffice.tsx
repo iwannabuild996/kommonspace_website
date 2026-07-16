@@ -208,7 +208,7 @@ const GSTRegistrationVirtualOffice = () => {
               {
                 step: 1,
                 title: "Choose Virtual Office Plan",
-                description: "Select our Professional plan (₹11,999/year) that includes GST registration assistance and virtual office address for GSTIN application.",
+                description: "Select our Professional plan (₹12,000/year) that includes GST registration assistance and virtual office address for GSTIN application.",
                 icon: <Building className="w-5 h-5 text-primary" />
               },
               {
