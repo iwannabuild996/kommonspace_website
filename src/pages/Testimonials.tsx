@@ -26,7 +26,7 @@ const testimonials = [
   {
     name: "Sneha Thomas",
     business: "E-commerce Startup",
-    quote: "Starting at just ₹5,999/year, this service is incredibly affordable. The business address legitimized our online store, and customers trust us more. Best investment for any small business owner.",
+    quote: "Starting at just ₹12,000/year, this service is incredibly affordable. The business address legitimized our online store, and customers trust us more. Best investment for any small business owner.",
     rating: 5,
     avatar: "https://randomuser.me/api/portraits/women/68.jpg",
     date: "3 weeks ago"

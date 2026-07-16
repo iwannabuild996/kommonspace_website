@@ -8,10 +8,6 @@ type Plan = {
   features: string[];
   notes?: string[];
   whatsappText: string;
-  addOns?: Array<{
-    name: string;
-    price: number;
-  }>;
 };
 
 const formatINR = (value: number) => `₹${value.toLocaleString("en-IN")}`;
@@ -19,7 +15,7 @@ const formatINR = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 const plans: Plan[] = [
   {
     name: "STANDARD PLAN",
-    priceYear: 8999,
+    priceYear: 12000,
     highlightColor: "primary",
     features: [
       "Prime Location Address",
@@ -27,24 +23,11 @@ const plans: Plan[] = [
       "Postage & Courier Handling",
       "Company Registration Documents",
       "Bank Account Support ",
-      "Temporary Name Board"
+      "GST Registration Docs",
+      "Name Board"
     ],
-    notes: ["₹500 Stamp Paper Fee"],
-    whatsappText: "Hi, I'm interested in the Standard Plan (₹8,999/year + ₹500 stamp paper fee) for virtual office services. Please provide more details.",
-    addOns: [
-      {
-        name: "GST Registration Docs + Name Board",
-        price: 2000
-      },
-      {
-        name: "Import Export Code (IEC) Docs",
-        price: 2000
-      },
-      {
-        name: "FSSAI & Legal Metrology Docs",
-        price: 2000
-      }
-    ]
+    notes: ["₹800 Documentation Fee"],
+    whatsappText: "Hi, I'm interested in the Standard Plan (₹12,000/year + ₹800 documentation fee) for virtual office services. Please provide more details."
   }
 ];
 
@@ -70,9 +53,9 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
         transition={{ duration: 0.5 }}
         className="h-full"
       >
-        <div className="relative h-full flex flex-col md:flex-row rounded-2xl overflow-hidden shadow-lg bg-white">
-          {/* Left Side - Plan Overview */}
-          <div className="w-full md:w-5/12 bg-gradient-to-br from-primary to-primary/90 text-white p-8 flex flex-col">
+        <div className="relative h-full flex flex-col rounded-2xl overflow-hidden shadow-lg bg-white max-w-md mx-auto">
+          {/* Plan Overview */}
+          <div className="w-full bg-gradient-to-br from-primary to-primary/90 text-white p-8 flex flex-col">
             <div className="flex-1">
               <div className="mb-8 flex items-center justify-center">
                 <div className="flex-1">
@@ -84,7 +67,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
                   </p>
                   {plan.notes && (
                     <div className="mt-3 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium bg-yellow-100 text-yellow-800">
-                      <span className="mr-1">+</span> {plan.notes.find(n => n.includes('Stamp Paper Fee'))}
+                      <span className="mr-1">+</span> {plan.notes.find(n => n.includes('Documentation Fee'))}
                     </div>
                   )}
                 </div>
@@ -117,45 +100,6 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
               Get Started Now
               <ArrowRight className="ml-2 h-5 w-5" />
             </a>
-          </div>
-
-          {/* Right Side - Add-ons */}
-          <div className="w-full md:w-7/12 p-5 sm:p-8 bg-gradient-to-br from-primary/20 to-white">
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">Enhance Your Plan</h3>
-              <p className="text-gray-600 mb-6">Add these professional services to get the most out of your virtual office</p>
-
-              <div className="grid gap-5">
-                {plan.addOns?.map((addOn, index) => (
-                  <motion.div
-                    key={index}
-                    whileHover={{ x: 5 }}
-                    className="group p-5 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
-                  >
-                    <div className="flex items-start">
-                      <div className="p-2 rounded-lg bg-primary/10 text-primary mr-4">
-                        <FeatureIcon index={index} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <h4 className=" font-semibold text-gray-900">{addOn.name}</h4>
-                          <span className="text-sm font-bold text-primary">+{formatINR(addOn.price)}/year</span>
-                        </div>
-                        <a 
-                          href={`https://wa.me/919633611224?text=${encodeURIComponent(`Hi, I'm interested in adding ${addOn.name} (${formatINR(addOn.price)}/year) to my Virtual Office Plan.`)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                        >
-                          Add to plan
-                          <ArrowRight className="ml-1 h-4 w-4" />
-                        </a>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </motion.div>

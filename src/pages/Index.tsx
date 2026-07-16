@@ -16,17 +16,17 @@ const Index = () => {
         <title>Virtual Office & Coworking Space in Kochi | KommonSpace</title>
         <meta
           name="description"
-          content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹499/month include business address, mail handling, GST & company registration. Coworking spaces also available."
+          content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹1000/month include business address, mail handling, GST & company registration. Coworking spaces also available."
         />
         <link rel="canonical" href={`${window.location.origin}/`} />
-      
+
         <meta property="og:title" content="Virtual Office & Coworking Space in Kochi | KommonSpace" />
-        <meta property="og:description" content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹499/month include business address, mail handling, GST & company registration. Coworking spaces also available." />
+        <meta property="og:description" content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹1000/month include business address, mail handling, GST & company registration. Coworking spaces also available." />
 
         <meta property="og:url" content={`${window.location.origin}/`} />
 
         <meta name="twitter:title" content="Virtual Office & Coworking Space in Kochi | KommonSpace" />
-        <meta name="twitter:description" content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹499/month include business address, mail handling, GST & company registration. Coworking spaces also available." />
+        <meta name="twitter:description" content="Start your business in Kochi with KommonSpace. Virtual Office plans from ₹1000/month include business address, mail handling, GST & company registration. Coworking spaces also available." />
       </Helmet>
       <Navbar />
       <main>

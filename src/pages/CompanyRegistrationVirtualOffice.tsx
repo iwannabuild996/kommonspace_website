@@ -200,7 +200,7 @@ const CompanyRegistrationVirtualOffice = () => {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Select our Professional Virtual Office plan (₹11,999/year) which includes complete company registration support and documentation assistance.</p>
+                    <p className="text-muted-foreground">Select our Professional Virtual Office plan (₹12,000/year) which includes complete company registration support and documentation assistance.</p>
                   </CardContent>
                 </Card>
 
