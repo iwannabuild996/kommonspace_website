@@ -28,6 +28,24 @@ const plans: Plan[] = [
     ],
     notes: ["₹800 Documentation Fee"],
     whatsappText: "Hi, I'm interested in the Standard Plan (₹12,000/year + ₹800 documentation fee) for virtual office services. Please provide more details."
+  },
+  {
+    name: "PREMIUM PLAN",
+    priceYear: 14000,
+    highlightColor: "primary",
+    features: [
+      "Prime Location Address",
+      "Live Reception Support",
+      "Postage & Courier Handling",
+      "Company Registration Documents",
+      "Bank Account Support ",
+      "GST Registration Docs",
+      "Name Board",
+      "Meeting Room Access (4 hr/month)",
+      "Work Station Access (20 hr/month)"
+    ],
+    notes: ["₹800 Documentation Fee"],
+    whatsappText: "Hi, I'm interested in the Premium Plan (₹14,000/year + ₹800 documentation fee) for virtual office services. Please provide more details."
   }
 ];
 
@@ -46,7 +64,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
   const monthly = Math.round(plan.priceYear / 12);
 
   return (
-    <div id="pricing" className="max-w-5xl mx-auto">
+    <div className="h-full">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -55,7 +73,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
       >
         <div className="relative h-full flex flex-col rounded-2xl overflow-hidden shadow-lg bg-white max-w-md mx-auto">
           {/* Plan Overview */}
-          <div className="w-full bg-gradient-to-br from-primary to-primary/90 text-white p-8 flex flex-col">
+          <div className="w-full h-full bg-gradient-to-br from-primary to-primary/90 text-white p-8 flex flex-col">
             <div className="flex-1">
               <div className="mb-8 flex items-center justify-center">
                 <div className="flex-1">
@@ -109,7 +127,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
 
 const VirtualOfficePlans = () => {
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section id="pricing" className="py-16 md:py-20 bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-3 py-1 text-sm font-semibold text-primary bg-primary/10 rounded-full mb-4">
@@ -125,7 +143,7 @@ const VirtualOfficePlans = () => {
 
         <div className="relative">
           <div className="absolute -inset-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-3xl blur-2xl opacity-50"></div>
-          <div className="relative">
+          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {plans.map((plan, index) => (
               <PlanCard key={index} plan={plan} />
             ))}
