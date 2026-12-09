@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MapPin, Phone, Mail, FileText, Building2, BadgeCheck } from "lucide-react";
+import { waUrl } from "@/lib/whatsapp";
 
 type Plan = {
   name: string;
@@ -110,7 +111,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
             </div>
 
             <a
-              href={`https://wa.me/919633611224?text=${encodeURIComponent(plan.whatsappText)}`}
+              href={waUrl(plan.whatsappText)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 w-full inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-primary font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl"

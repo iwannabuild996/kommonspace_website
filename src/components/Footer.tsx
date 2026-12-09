@@ -157,6 +157,9 @@ const Footer = () => {
               ))}
             </div>
           </div>
+          <p className="text-gray-500 text-xs text-center md:text-left mt-4">
+            KommonSpace is a private service provider, not a government body. Registrations are filed with the relevant government portals on your behalf.
+          </p>
         </div>
       </div>
     </footer>

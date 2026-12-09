@@ -7,6 +7,7 @@ import { FileText, Building, Clock, Shield, Users, Phone, ArrowRight } from "luc
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 const CompanyRegistrationVirtualOffice = () => {
   return (
@@ -119,7 +120,7 @@ const CompanyRegistrationVirtualOffice = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               <Button 
-                onClick={() => window.open('https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi', '_blank')}
+                onClick={() => openWhatsApp('I want to register my company with virtual office in Kochi')}
                 className="px-8 py-6 text-base font-semibold border-2 rounded-full border-primary bg-primary hover:bg-transparent text-white hover:text-primary shadow-lg hover:shadow-primary/30 transition-all duration-300"
               >
                 Start Registration Process
@@ -580,10 +581,7 @@ const CompanyRegistrationVirtualOffice = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 onClick={() =>
-                  window.open(
-                    `https://wa.me/919633611224?text=I want to register my company with virtual office in Kochi`,
-                    "_blank"
-                  )
+                  openWhatsApp('I want to register my company with virtual office in Kochi')
                 }
                 size="lg" 
                 className="bg-white text-primary hover:bg-gray-100 px-8 py-6 text-md font-semibold rounded-full"
