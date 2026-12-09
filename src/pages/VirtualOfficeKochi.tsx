@@ -245,7 +245,7 @@ const VirtualOfficeKochi = () => {
                       <Shield className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-foreground mb-1">Government Approved</h3>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">Registration-Ready Address</h3>
                       <p className="text-muted-foreground">Fully compliant address for company registration, GST, and all banking requirements.</p>
                     </div>
                   </div>
