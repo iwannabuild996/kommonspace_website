@@ -83,7 +83,24 @@ export function waUrl(text = "Hello KommonSpace"): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withRef(text))}`;
 }
 
-/** Opens WhatsApp in a new tab (for buttons that use onClick). */
+/**
+ * Opens WhatsApp in a new tab (for buttons that use onClick).
+ * Done by clicking a temporary <a href="https://wa.me/..."> instead of window.open,
+ * because the Google Ads "Contact - wa" tag in GTM only fires when the clicked
+ * element's URL contains the WhatsApp number.
+ */
 export function openWhatsApp(text?: string): void {
-  window.open(waUrl(text), "_blank");
+  const url = waUrl(text);
+  try {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch {
+    window.open(url, "_blank");
+  }
 }
