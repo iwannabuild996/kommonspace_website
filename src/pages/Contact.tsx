@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 const Contact = () => {
   const handleSubmit = (event) => {
@@ -14,8 +15,7 @@ const Contact = () => {
     const email = formData.get('email');
     const message = formData.get('message');
     const whatsappMessage = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
-    const whatsappUrl = `https://wa.me/+919633611224?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(whatsappUrl, '_blank');
+    openWhatsApp(whatsappMessage);
   };
 
   return (

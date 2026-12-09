@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,10 +33,7 @@ const Navbar = () => {
   ];
 
   const handleWhatsAppClick = () => {
-    window.open(
-      `https://wa.me/919633611224?text=Hello%20KommonSpace`,
-      "_blank"
-    );
+    openWhatsApp("Hello KommonSpace");
   };
 
   return (

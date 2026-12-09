@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from 'react';
 import ScrollToTop from "./components/ScrollToTop";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 // Lazy load all page components
 const Index = lazy(() => import('./pages/Index'));
@@ -48,6 +49,7 @@ const App = () => (
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
+    <FloatingWhatsApp />
   </BrowserRouter>
 );
 

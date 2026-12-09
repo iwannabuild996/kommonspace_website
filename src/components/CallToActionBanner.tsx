@@ -2,11 +2,12 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 const CallToActionBanner = () => {
   const navigate = useNavigate();
   const handleGetStarted = () => {
-    window.open('https://wa.me/919633611224?text=I%27m%20interested%20in%20the%20Standard%20Plan%20(₹12,000/year%20%2B%20₹800%20documentation%20fee)%20for%20virtual%20office%20services', '_blank');
+    openWhatsApp("I'm interested in the Standard Plan (₹12,000/year + ₹800 documentation fee) for virtual office services");
   };
 
   const handleScheduleCall = () => {
