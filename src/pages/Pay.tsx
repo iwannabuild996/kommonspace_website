@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { openWhatsApp } from "@/lib/whatsapp";
+import { PAY_META } from "@/lib/payMeta";
 import { PAYMENT_DETAILS, isConfigured } from "@/lib/paymentDetails";
 
 const CopyButton = ({ value, label }: { value: string; label: string }) => {
@@ -53,11 +54,18 @@ const Pay = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Make a Payment | KommonSpace</title>
-        <meta name="description" content="Pay KommonSpace securely via UPI, bank transfer, or card." />
+        <title>{PAY_META.title}</title>
+        <meta name="description" content={PAY_META.description} />
         {/* Shared privately with customers, so keep it out of search results */}
         <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href={`${window.location.origin}/pay`} />
+        <link rel="canonical" href={PAY_META.url} />
+        <meta property="og:title" content={PAY_META.title} />
+        <meta property="og:description" content={PAY_META.description} />
+        <meta property="og:url" content={PAY_META.url} />
+        <meta property="og:image" content={PAY_META.image} />
+        <meta name="twitter:title" content={PAY_META.title} />
+        <meta name="twitter:description" content={PAY_META.description} />
+        <meta name="twitter:image" content={PAY_META.image} />
       </Helmet>
 
       <Navbar />
