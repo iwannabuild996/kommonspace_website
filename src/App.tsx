@@ -16,6 +16,7 @@ const Testimonials = lazy(() => import('./pages/Testimonials'));
 const Contact = lazy(() => import('./pages/Contact'));
 const ManagedOffice = lazy(() => import('./pages/ManagedOffice'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Pay = lazy(() => import('./pages/Pay'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const ShippingPolicy = lazy(() => import('./pages/ShippingPolicy'));
 
@@ -41,6 +42,7 @@ const App = () => (
         <Route path="/managed-office" element={<ManagedOffice />} />
         <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/pay" element={<Pay />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
