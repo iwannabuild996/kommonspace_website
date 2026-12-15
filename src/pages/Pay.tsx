@@ -46,8 +46,6 @@ const Pay = () => {
   const { upi, bank, razorpayUrl } = PAYMENT_DETAILS;
   const upiQuery = `pa=${encodeURIComponent(upi.id)}&pn=${encodeURIComponent(upi.payeeName)}&cu=INR`;
   const upiUri = `upi://pay?${upiQuery}`;
-  const gpayUri = `gpay://upi/pay?${upiQuery}`;
-  const phonepeUri = `phonepe://pay?${upiQuery}`;
   const upiReady = isConfigured(upi.id);
   const bankReady = isConfigured(bank.accountNumber) && isConfigured(bank.ifsc);
   const gatewayReady = isConfigured(razorpayUrl);
@@ -111,21 +109,6 @@ const Pay = () => {
               {upiReady && (
                 <>
                   <Row label="UPI ID" value={upi.id} />
-                  {/* Mobile only: these app links do nothing on desktop */}
-                  <div className="mt-4 space-y-2 lg:hidden">
-                    <a href={gpayUri} className="block">
-                      <Button variant="outline" className="w-full">Pay with Google Pay</Button>
-                    </a>
-                    <a href={phonepeUri} className="block">
-                      <Button variant="outline" className="w-full">Pay with PhonePe</Button>
-                    </a>
-                    <a href={upiUri} className="block">
-                      <Button className="w-full">Other UPI apps</Button>
-                    </a>
-                    <p className="text-xs text-muted-foreground text-center">
-                      If the app doesn't open, copy the UPI ID above and paste it in your UPI app.
-                    </p>
-                  </div>
                 </>
               )}
             </section>
