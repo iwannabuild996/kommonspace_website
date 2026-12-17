@@ -6,6 +6,7 @@ import FloatingWhatsApp from "./components/FloatingWhatsApp";
 // Lazy load all page components
 const Index = lazy(() => import('./pages/Index'));
 const VirtualOfficeKochi = lazy(() => import('./pages/VirtualOfficeKochi'));
+const VirtualOfficeAddress = lazy(() => import('./pages/VirtualOfficeAddress'));
 const VirtualOfficeKakkanad = lazy(() => import('./pages/VirtualOfficeKakkanad'));
 const VirtualOfficeStartups = lazy(() => import('./pages/VirtualOfficeStartups'));
 const CompanyRegistrationVirtualOffice = lazy(() => import('./pages/CompanyRegistrationVirtualOffice'));
@@ -35,6 +36,7 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/virtual-office-kochi" element={<VirtualOfficeKochi />} />
+        <Route path="/virtual-office-kochi-address" element={<VirtualOfficeAddress />} />
         <Route path="/virtual-office-kakkanad" element={<VirtualOfficeKakkanad />} />
         <Route path="/virtual-office-for-startups-kochi" element={<VirtualOfficeStartups />} />
         <Route path="/company-registration-virtual-office-kochi" element={<CompanyRegistrationVirtualOffice />} />

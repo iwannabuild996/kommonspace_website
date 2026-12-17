@@ -25,7 +25,8 @@ const plans: Plan[] = [
       "Company Registration Documents",
       "Bank Account Support ",
       "GST Registration Docs",
-      "Name Board"
+      "Name Board",
+      "Meeting Room Access (2 hr/month)"
     ],
     notes: ["₹800 Documentation Fee"],
     whatsappText: "Hi, I'm interested in the Standard Plan (₹12,000/year + ₹800 documentation fee) for virtual office services. Please provide more details."
@@ -43,7 +44,7 @@ const plans: Plan[] = [
       "GST Registration Docs",
       "Name Board",
       "Meeting Room Access (4 hr/month)",
-      "Work Station Access (20 hr/month)"
+      "Work Station Access (10 hr/month)"
     ],
     notes: ["₹800 Documentation Fee"],
     whatsappText: "Hi, I'm interested in the Premium Plan (₹14,000/year + ₹800 documentation fee) for virtual office services. Please provide more details."
